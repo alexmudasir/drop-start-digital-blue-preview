@@ -1,0 +1,1839 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Drop Start Digital — an independent software house building websites, apps, Shopify stores, online ordering systems and AI automation for small businesses everywhere in the world." />
+<link rel="icon" href="data:," />
+<script>document.documentElement.classList.add('js');</script>
+<title>Drop Start Digital — Websites That Take Orders</title>
+<!-- webfonts are SELF-HOSTED (assets/font-*.woff2, declared as @font-face in
+     the style block below): the page makes ZERO requests to outside servers.
+     The old setup fetched its CSS from Google Fonts + Fontshare; a browser
+     will not run the page's scripts — and so will not finish loading the
+     page — until those stylesheets answer, so on a slow phone connection
+     where the font CDNs hang, the site simply never opened. Local font
+     files ride the same fast connection as the page itself. -->
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/font-anton-400.woff2" />
+<link rel="preload" as="image" href="assets/hero-walk-a.webp" fetchpriority="high" />
+<style>
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url("assets/font-anton-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("assets/font-ibm-plex-mono-500.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url("assets/font-ibm-plex-mono-600.woff2") format("woff2")}
+@font-face{font-family:"Switzer";font-style:normal;font-weight:400;font-display:swap;src:url("assets/font-switzer-400.woff2") format("woff2")}
+@font-face{font-family:"Switzer";font-style:normal;font-weight:500;font-display:swap;src:url("assets/font-switzer-500.woff2") format("woff2")}
+@font-face{font-family:"Switzer";font-style:normal;font-weight:700;font-display:swap;src:url("assets/font-switzer-700.woff2") format("woff2")}
+@font-face{font-family:"Switzer";font-style:normal;font-weight:900;font-display:swap;src:url("assets/font-switzer-900.woff2") format("woff2")}
+:root{
+  --bg:#FFFFFF; --pink:#FFFFFF; --accent:#2563EB; --ink:#000000; --white:#FFFFFF;
+  --muted:rgba(0,0,0,.62); --line:rgba(0,0,0,.18); --peach:#BFDBFE;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+/* nothing may ever widen the page sideways: clip (not hidden) keeps the
+   sticky header working while stray bleed elements stay inside the screen,
+   so content sits centred with equal air on both sides at phone widths */
+@supports (overflow:clip){html{overflow-x:clip}body{overflow-x:clip}}
+/* overflow-x MUST end on clip, never hidden, on body: hidden turns body
+   into a scroll container and silently kills every position:sticky on the
+   page — the header and the About pin both stopped sticking, which is
+   why the pinned About statement scrolled away in flow and left its tall
+   empty track behind as whole blank screens. (An earlier @supports clip
+   rule sat BEFORE this rule in the sheet, so this hidden won on order —
+   the clip intent never actually applied to body.) hidden stays as the
+   fallback line for engines without clip; they drop the clip line. */
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Switzer",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1400px;margin:0 auto;padding:0 20px}
+/* phones get more air at the sides: nothing — text, cards, pictures, the
+   header, the open menu — sits stuck to the screen edge, and the breathing
+   room is equal on the left and the right */
+@media(max-width:900px){.wrap{padding:0 24px}}
+@media(max-width:640px){.wrap{padding:0 26px}}
+.cond{font-family:"Anton","Switzer",sans-serif;font-weight:400;text-transform:uppercase}
+h1,h2,h3{margin:0;line-height:.95}
+button,input,textarea{min-height:44px}
+/* ---------- loader: light pencil intro — a pencil sweeps across and writes
+   "DropStart Digital", an orange line underlines it, then the loader fades
+   and the site opens. This replaces the old laptop-drop loader, whose
+   letter-by-letter clip-path draws and drop-shadow filter repainted on the
+   main thread every frame and froze on slow phones. Everything here is
+   transform + opacity only (GPU-composited), so it stays smooth even while
+   the page is busy loading, and the whole intro is done in ~2.6s. ------- */
+#loader{position:fixed;inset:0;z-index:300;background:var(--pink);display:flex;align-items:center;justify-content:center;animation:loaderfade .45s ease 2.15s forwards}
+.l-stage{text-align:center;color:var(--accent);font-family:"Anton",sans-serif;padding:0 12px}
+.pw-box{position:relative;display:inline-block}
+.pw-word{display:block;font-size:clamp(34px,9.5vw,92px);line-height:1.05;letter-spacing:.01em;white-space:nowrap}
+/* the cover: a pink panel over the word that shrinks toward the right edge,
+   uncovering the letters left to right exactly as if they were being written */
+.pw-cover{position:absolute;inset:-8% -3% -16% 0;background:var(--pink);transform-origin:right center;animation:pwwrite 1.45s cubic-bezier(.45,.02,.35,1) .2s both}
+@keyframes pwwrite{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* the pencil track spans the word's full width, so translateX(100%) carries
+   the pencil exactly from the first letter to the last, riding the edge of
+   the reveal; the pencil itself wiggles like a hand writing */
+.pw-track{position:absolute;left:-4px;bottom:-13px;width:100%;height:0;animation:pwmove 1.45s cubic-bezier(.45,.02,.35,1) .2s both}
+.pw-pencil{position:absolute;left:0;bottom:0;width:clamp(40px,10vw,58px);height:auto;transform-origin:12% 88%;animation:pwwig .29s ease-in-out .2s 5 alternate}
+@keyframes pwmove{0%{transform:translate(0,0)}25%{transform:translate(25%,-3px)}50%{transform:translate(50%,0)}75%{transform:translate(75%,-3px)}100%{transform:translate(100%,0)}}
+@keyframes pwwig{from{transform:rotate(-7deg)}to{transform:rotate(3deg)}}
+/* the orange line the pencil leaves under the finished word */
+.pw-line{display:block;height:6px;border-radius:99px;background:var(--accent);margin-top:clamp(14px,2.5vw,22px);transform-origin:left center;animation:pwline .35s cubic-bezier(.22,1,.36,1) 1.68s both}
+@keyframes pwline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes loaderfade{to{opacity:0;visibility:hidden}}
+/* ---------- top bar: Two26 style ---------- */
+/* solid background + a hard bottom border: when the reader scrolls back up,
+   the bar sits OVER the page edge like a lid — no text ever shows through
+   behind it or slides underneath it */
+/* no border under the bar: like the reference, the header melts straight
+   into the hero — its solid background still lids the page on scroll-up */
+header{position:sticky;top:0;z-index:100;background:var(--bg);transition:transform .38s cubic-bezier(.22,1,.36,1)}
+/* scrolling down slides the whole bar up out of the way; scrolling back
+   up — or returning near the top — brings it straight back (JS toggles
+   .h-hide, see the header script). The open mobile menu lives inside the
+   bar, so the script never hides the bar while the menu is open. */
+header.h-hide{transform:translateY(-102%)}
+/* the header gets extra air of its own on both sides — wider, equal
+   left/right padding than the page wrap — so the nav pills, wordmark,
+   talk button and the open mobile menu never sit stuck to the screen edge */
+header .wrap{padding-left:clamp(28px,4.5vw,60px);padding-right:clamp(28px,4.5vw,60px)}
+/* one row, edges anchored: DROP START hard LEFT, the nav, talk button and
+   menu button grouped to the RIGHT with the menu button at the far edge —
+   nothing sits in the centre of the bar, on desktop or on phones */
+.bar{display:flex;align-items:center;gap:clamp(16px,2.2vw,30px);padding:18px 0}
+.navpills{display:flex;gap:10px;order:2;margin-left:auto}
+.navpills a{background:var(--white);text-decoration:none;font-weight:500;font-size:.98rem;padding:11px 24px;border-radius:999px;display:inline-flex;align-items:center;min-height:46px;transition:background .25s,color .25s}
+.navpills a:hover{background:var(--ink);color:var(--white)}
+/* solid orange and plain — the reference wordmark carries no shine,
+   no underline, nothing else: just the name, kept modest in size */
+.wordmark{order:1;text-decoration:none;font-weight:900;font-size:clamp(1.5rem,2.4vw,1.95rem);letter-spacing:-.01em;text-transform:uppercase;line-height:1;white-space:nowrap;color:var(--accent)}
+@keyframes wmslide{to{background-position-x:26px}}
+.bar-right{order:3;display:flex;align-items:center;gap:20px}
+@media(max-width:1250px){.bar-right .hours{display:none}}
+.bar-right .hours{font-size:.82rem;font-weight:600;line-height:1.45;text-align:left}
+.btn-talk{background:var(--ink);color:var(--white);text-decoration:none;font-weight:600;font-size:.98rem;padding:6px 7px 6px 24px;border-radius:999px;display:inline-flex;align-items:center;gap:14px;min-height:52px;white-space:nowrap;transition:background .25s}
+.btn-talk .arr-c{width:40px;height:40px;flex:none;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;transition:transform .3s}
+.btn-talk:hover{background:var(--accent)}
+.btn-talk:hover .arr-c{background:#fff;color:var(--accent);transform:translate(2px,-2px)}
+.bar-talk-m{display:none;background:var(--ink);color:var(--white);text-decoration:none;font-weight:600;font-size:.92rem;padding:5px 5px 5px 18px;border-radius:999px;align-items:center;gap:10px;min-height:48px;white-space:nowrap}.bar-talk-m .arr-c{width:36px;height:36px;flex:none;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.menu-btn{order:4;display:inline-flex;width:52px;height:52px;background:transparent;border:2.5px solid var(--accent);border-radius:14px;color:var(--accent);font-size:1.45rem;line-height:1;cursor:pointer;align-items:center;justify-content:center;padding:0}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:8px 0 16px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:flex;align-items:center;min-height:50px;padding:0 10px;text-decoration:none;font-weight:700;font-size:1.15rem;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.mobile-menu a:last-child{border-bottom:0}
+@media(max-width:900px){
+  .navpills,.bar-right{display:none}
+  /* phones get the same layout as desktop: DROP START hard LEFT, the menu
+     button hard RIGHT, equal air at both edges — nothing centred */
+  .bar{justify-content:space-between}
+  .wordmark{font-size:1.6rem}
+  .menu-btn{width:52px;height:52px;border-radius:13px}
+}
+@media(max-width:380px){.wordmark{font-size:1.42rem}}
+/* ---------- hero: Two26 style — centred condensed headline, black pills overlapping ---------- */
+.hero{padding:44px 0 0;text-align:center;position:relative}
+.hero-stage{position:relative;max-width:1200px;margin:0 auto;padding:0 8px}
+.hero h1{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(72px,13.5vw,215px);line-height:.9;letter-spacing:.005em;color:var(--accent);text-transform:uppercase}
+/* the entrance NEVER hides the headline: lines start fully visible and
+   only rise 16px — the old masked rise (translateY(110%) inside
+   overflow:hidden) left the whole headline invisible whenever the
+   animation stalled on a real phone, with the pills floating over a
+   blank stage (user screenshots, Netlify, 28 Nov) */
+.hero h1 .line{display:block}
+.hero h1 .line>span{display:block;animation:risein .9s cubic-bezier(.22,1,.36,1) both}
+.hero h1 .line:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .line:nth-child(3)>span{animation-delay:.24s}
+@keyframes risein{from{transform:translateY(16px)}to{transform:none}}
+.bpill{position:absolute;z-index:3;background:var(--ink);color:var(--white);font-weight:500;font-size:clamp(.86rem,1.6vw,1.08rem);padding:13px 30px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.14);animation:pillin .6s cubic-bezier(.22,1,.36,1) both,floaty 7s ease-in-out infinite}
+.bpill.p1{top:27%;left:59%;transform:rotate(-4deg);animation-delay:.55s,1.3s}
+.bpill.p2{top:63%;left:2%;transform:rotate(-5deg);animation-delay:.7s,1.3s}
+.bpill.p3{top:97%;right:4%;transform:rotate(3deg);animation-delay:.85s,1.3s}
+/* no opacity in the pill entrance either: a stalled animation must
+   never leave the pills invisible — worst case they sit slightly small */
+@keyframes pillin{from{scale:.7}to{scale:1}}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-9px}}
+@media(max-width:640px){
+  .hero{padding-left:14px;padding-right:14px}
+  .hero h1{font-size:clamp(78px,20vw,118px)}
+  .bpill{padding:11px 19px;font-size:.88rem}
+  .bpill.p1{top:23%;left:auto;right:1%}
+  .bpill.p2{top:57%;left:0}
+  .bpill.p3{top:95%;right:2%}
+  /* on phones too the pair is shown whole — full figures, never cropped —
+     and the orange loops stay visible at both edges */
+  .walk-bob{width:100%;margin-left:0}
+}
+.hero-sub{max-width:62ch;margin:38px auto 0;padding:0 4px;font-size:1.13rem;line-height:1.6}
+.hero-sub b{font-weight:700}
+.hero-ctas{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:30px}
+.btn-pill{background:var(--ink);color:var(--white);text-decoration:none;font-weight:700;padding:15px 30px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;min-height:54px;transition:background .25s}
+.btn-pill:hover{background:var(--accent)}
+.link-arrow{font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:3px;display:inline-flex;align-items:center;min-height:44px}
+.link-arrow:hover{color:var(--accent)}
+/* illustration — hand-drawn walk cycle: two frames alternate in step while the
+   whole group bobs twice per cycle, so the pair walks in place on its dotted trail */
+.illo{position:relative;max-width:1260px;margin:26px auto 0;overflow:visible}
+/* the walk never stops: three coloured stepping frames cycle continuously,
+   then the same steps repeat as outline frames, then back to colour — the pair
+   and the pair walks in place the whole time the page is open */
+/* the walkers are NEVER cropped: the frame sits at exactly the width of
+   the illustration box, so both figures show in full — heads, placards
+   and stepping legs — the way they do in the reference */
+/* the first frame is ALSO the box's background: if the frame whose
+   slot is showing has not downloaded yet on a slow connection, the
+   pair still stands there (as the still first frame) instead of an
+   empty box with only the orange loops — the rings-only hero in the
+   user's Netlify screenshots came from exactly that gap */
+.walk-bob{position:relative;aspect-ratio:2640/864;animation:walkbob .9s ease-in-out infinite;width:100%;margin-left:0;background:url("assets/hero-walk-a.webp") 50% 50%/cover no-repeat}
+.walk-bob .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0}
+/* and the first frame's own base state is visible: its keyframes take
+   over while the cycle runs, but if the cycle never starts the pair
+   is simply standing still, never absent */
+.walk-bob .frame.f-wa{opacity:1}
+/* phones: the panorama's figures live in its centre third, so shown
+   full-width they shrink to a small pair in a wide empty strip. Like
+   the reference on mobile, the frame tightens to ~1.25:1 there and
+   cover zooms into the centre — the man and woman fill the width,
+   heads to feet, and only the empty side margins of the artwork are
+   cropped away, never the figures */
+@media(max-width:640px){.walk-bob{aspect-ratio:1080/864}}
+.f-wa{animation:frwa 2.4s linear infinite}
+@keyframes frwa{0%,12.49%{opacity:1}12.5%,100%{opacity:0}}
+.f-wm{animation:frwm 2.4s linear infinite}
+@keyframes frwm{0%,12.49%{opacity:0}12.5%,24.99%{opacity:1}25%,37.49%{opacity:0}37.5%,49.99%{opacity:1}50%,100%{opacity:0}}
+.f-wb{animation:frwb 2.4s linear infinite}
+@keyframes frwb{0%,24.99%{opacity:0}25%,37.49%{opacity:1}37.5%,100%{opacity:0}}
+.f-oa{animation:froa 2.4s linear infinite}
+@keyframes froa{0%,49.99%{opacity:0}50%,62.49%{opacity:1}62.5%,74.99%{opacity:0}75%,87.49%{opacity:1}87.5%,100%{opacity:0}}
+.f-ob{animation:frob 2.4s linear infinite}
+@keyframes frob{0%,62.49%{opacity:0}62.5%,74.99%{opacity:1}75%,87.49%{opacity:0}87.5%,100%{opacity:1}}
+@keyframes walkbob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-5px)}}
+.illo .loop{position:absolute;top:10%;width:clamp(130px,24vw,300px);height:clamp(130px,24vw,300px);border:clamp(14px,2.4vw,30px) solid var(--accent);border-radius:50%;pointer-events:none}
+.illo .loop.l{left:-7%}
+.illo .loop.r{right:-7%;top:34%}
+/* the loops deliberately bleed off both edges like in the reference, all
+   the way to the screen edge — below desktop widths the hero clips them
+   at its own edge (which is the screen edge on phones), so the bleed
+   stays purely visual and can never widen the page sideways */
+@media(max-width:1300px){.hero{overflow-x:clip}}
+/* ---------- curved marquee: Two26 style — tilted solid orange band ---------- */
+.curve-zone{overflow:hidden;padding:26px 0 6px}
+.curve-svg{display:block;width:100%;height:clamp(118px,16.5vw,212px)}
+.mq-text{font-family:"Anton",sans-serif;font-size:52px;letter-spacing:2px;text-transform:uppercase;fill:#fff}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+/* ---------- sections ---------- */
+section{padding:100px 0}
+@media(max-width:900px){section{padding:68px 0}}
+@media(max-width:560px){section{padding:52px 0}}
+.label-c{text-align:center;font-weight:600;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 30px}
+.label-l{font-weight:600;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+.sec-h{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(48px,7.5vw,104px);line-height:.92;letter-spacing:.005em;text-transform:uppercase;text-align:center}
+.sec-h .acc{color:var(--accent)}
+/* about — Two26 style: huge centred statement that fills ONE screen,
+   words light up on scroll, orange pills on top */
+.about-stage{position:relative;max-width:1000px;margin:0 auto}
+/* PIN + SCROLL TRACK, like the reference: the statement is sized to fit
+   on ONE screen, all peach. A tall track wraps a sticky full-screen pin;
+   once the pin sticks, the statement stays exactly where it is — the
+   page does not move — while scrolling runs the word fill peach → black
+   (see the about script). Only when the fill is complete does the pin
+   release and the page scroll on to the picture strip. (Sticky works
+   because body overflow-x ends on clip, not hidden — see the body rule.) */
+section#about{padding:0}
+.about-track{height:480vh}
+.about-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
+/* the pinned statement sits in the CENTRE of the screen with air on
+   every side: wider side padding than the page wrap, so the text never
+   runs to the screen edges, and a real gap under the label */
+.about-pin .wrap{width:100%;padding-left:clamp(34px,7.5vw,96px);padding-right:clamp(34px,7.5vw,96px)}
+#about .label-c{margin-bottom:clamp(34px,5.5vh,54px)}
+/* the size is capped by BOTH a width and a height term, so the whole
+   statement always fits inside one screen however large it grows:
+   on phones min(10.4vw, 5.5svh) keeps the big lines inside the screen */
+.about-big{font-size:clamp(30px,min(4.6vw,6.4vh),72px);font-weight:700;line-height:1.1;letter-spacing:-.025em;text-align:center;margin:0}
+@media(max-width:640px){.about-big{font-size:9.6vw;font-size:min(9.6vw,4.9svh)}}
+.about-big .w{color:var(--peach);transition:color .3s}
+.about-big .w.on{color:var(--ink)}
+.about-big .w.mid{color:var(--accent)}
+.opill{position:absolute;z-index:2;background:var(--accent);color:#fff;font-weight:600;font-size:clamp(.72rem,1.3vw,.9rem);padding:9px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px rgba(37,99,235,.3);opacity:0;pointer-events:none;transform:rotate(var(--rot,0deg)) translateY(14px) scale(.85);transition:opacity .5s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.opill.show{opacity:1;transform:rotate(var(--rot,0deg)) translateY(0) scale(1)}
+/* the three pills are spread across the WHOLE statement, top to bottom:
+   one over the top lines, one over the middle lines, one over the bottom
+   lines — never clustered together on one spot */
+.opill.o3{--rot:-3deg;top:6%;left:37%}
+.opill.o1{--rot:3deg;top:46%;left:0}
+.opill.o2{--rot:-4deg;top:86%;right:0}
+/* the pills never arrive together, and never early: the script adds .show
+   to each one only at the very end of the fill, one after another */
+@media(max-width:640px){.opill.o3{top:5%;left:23%}.opill.o1{top:45%;left:0}.opill.o2{top:85%;right:0}}
+html.reduced-motion .opill{opacity:1;transform:rotate(var(--rot,0deg))}
+@media (prefers-reduced-motion: reduce){.opill{opacity:1;transform:rotate(var(--rot,0deg))}}
+.about-tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:44px}
+.about-tags span{border:1.5px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.9rem;background:var(--bg)}
+.facts{display:flex;gap:12px 40px;flex-wrap:wrap;justify-content:center;list-style:none;margin:34px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
+.facts li{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.facts li b{display:block;color:var(--accent);font-size:1.05rem;margin-top:2px}
+/* work */
+.work-flag{margin-top:48px}
+.work-flag a.ph{display:block;overflow:hidden;border-radius:20px}
+.work-flag img,.witem img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.work-flag a.ph:hover img,.witem a.ph:hover img{transform:scale(1.03)}
+.work-flag .ph img{aspect-ratio:16/8.2}
+.wmeta{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:18px}
+.wmeta h3{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:-.01em}
+.wmeta h3 a{text-decoration:none}
+.wmeta h3 a:hover{text-decoration:underline}
+.wmeta .cat{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wmeta .live{font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:5px 12px}
+.wout{color:var(--muted);margin:8px 0 0;max-width:44em;font-size:1.02rem}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);margin-top:clamp(40px,5vw,64px)}
+.witem a.ph{display:block;overflow:hidden;border-radius:20px}
+.witem .ph img{aspect-ratio:4/3}
+.work-grid .witem:nth-child(even){margin-top:clamp(24px,4vw,56px)}
+@media(max-width:760px){.work-grid{grid-template-columns:1fr}.work-grid .witem:nth-child(even){margin-top:0}}
+.work-note{margin-top:clamp(44px,6vw,72px);display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;text-align:center}
+.work-note p{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(1.3rem,2.8vw,2rem);text-transform:uppercase;margin:0;line-height:1.15}
+/* services — real Two26 format: a staggered sequence, NO numbers, NO dividers.
+   Each huge orange condensed name is split around its own STATIC illustration;
+   the one-line description sits in an orange-outlined pill bubble offset from
+   the name; ONE continuous thick hand-drawn squiggle threads all twelve —
+   pale pink ahead of the scroll, drawing itself orange as you scroll, with a
+   small orange ball riding the line */
+.svc-wrap{position:relative;margin-top:54px}
+.svc-line{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.svc-line .base{fill:none;stroke:#BFDBFE;stroke-width:22;stroke-linecap:round}
+.svc-line .prog{fill:none;stroke:var(--accent);stroke-width:22;stroke-linecap:round}
+.svc-line .ball{fill:var(--accent)}
+.svc-line .dot{fill:var(--bg);stroke:var(--accent);stroke-width:5;transition:fill .3s}
+.svc-line .dot.on{fill:var(--accent)}
+/* generous row spacing: it stretches the section, giving the pencil line
+   a long run so it draws gradually as the section scrolls through */
+.svc2{position:relative;z-index:1;padding:clamp(104px,10.5vw,158px) 0}
+/* a service does not exist until the pencil line reaches it: name, illustration
+   and bubble all stay hidden, then the row rises in, the illustration pops to
+   full size, and the bubble follows a beat later (JS adds .lit, see script).
+   The hiding is gated on .svc-on, a class the SERVICES SCRIPT adds to <html>
+   when it starts — same rule as the .rv reveals: the code that un-hides a
+   row is the only code allowed to hide it, so a failed script can never
+   leave the whole services section blank */
+.svc-on .svc2{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.svc-on .svc2.lit{opacity:1;transform:none}
+.svc-on .svc2 .sv{transform:scale(.5) rotate(-8deg);transform-origin:center;transition:transform .55s cubic-bezier(.34,1.56,.64,1) .12s}
+.svc-on .svc2.lit .sv{transform:none}
+.svc-on .svc2 .svc-bub{opacity:0;transition:opacity .5s ease .3s}
+.svc-on .svc2.lit .svc-bub{opacity:1}
+html.reduced-motion .svc2{opacity:1!important;transform:none!important}
+html.reduced-motion .svc2 .sv{transform:none!important}
+html.reduced-motion .svc2 .svc-bub{opacity:1!important}
+@media (prefers-reduced-motion: reduce){.svc-on .svc2{opacity:1;transform:none}.svc-on .svc2 .sv{transform:none}.svc-on .svc2 .svc-bub{opacity:1}}
+.svc-name{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(36px,5.4vw,80px);line-height:1.04;letter-spacing:.01em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;flex-wrap:wrap;gap:.04em .3em;margin:0}
+.svc-name .sv{width:clamp(88px,11vw,140px);height:auto;flex:none}
+.svc2.alt{text-align:right}
+.svc2.alt .svc-name{justify-content:flex-end}
+.svc-bub{display:inline-block;margin:22px 0 0 clamp(16px,6vw,96px);border:2px solid var(--accent);color:var(--accent);background:#fff;transform:rotate(-1.6deg);border-radius:999px;padding:11px 24px;font-weight:600;font-size:1rem;line-height:1.45;max-width:36em;position:relative;text-align:left}
+.svc2.alt .svc-bub{margin:22px clamp(16px,6vw,96px) 0 0;transform:rotate(1.6deg)}
+.sv .ln{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sv .wf{fill:#fff;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sv .ac{fill:var(--accent)}
+.sv .aci{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:640px){
+  .svc-name{font-size:clamp(30px,9.5vw,46px)}
+  .svc-name .sv{width:clamp(72px,20vw,104px)}
+  /* the one-line description stays visible on phones too — it is what makes
+     each service name make sense */
+  .svc-bub{margin:14px 0 0;font-size:.92rem;padding:9px 18px;max-width:100%}
+  .svc2.alt .svc-bub{margin:14px 0 0}
+}
+.list-end{margin:40px auto 0;font-size:1.12rem;font-weight:500;max-width:40em;text-align:center}
+.list-end a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)}
+/* ---------- case pages: real Two26 HeyGluco structure — sticky bar with a white
+   "‹ Back to our work" pill (left) and a black Let's Talk pill (right); full-width
+   cover with the huge white brand name overlaid at the bottom; small orange
+   category label; "The Context" in large orange type; "Project year" — small
+   orange label, year in black, orange underline; "The Solution" in large orange
+   type; services as orange-outlined pill buttons; a long gallery; then a
+   MORE WORKS row of three project cards; the live-site button at the very end ---------- */
+body.case-open header{display:none}
+.case{display:none;padding:0 0 90px}
+.case.open{display:block}
+.case-bar{position:sticky;top:0;z-index:80;background:var(--bg);border-bottom:2px solid var(--ink)}
+.case-bar-in{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px}
+.case-back-pill{background:var(--white);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;padding:11px 22px;border-radius:999px;display:inline-flex;align-items:center;min-height:46px;box-shadow:0 4px 16px rgba(0,0,0,.08);transition:background .25s,color .25s;white-space:nowrap}
+.case-back-pill:hover{background:var(--ink);color:var(--white)}
+.case-cover{position:relative;border-radius:20px;overflow:hidden;margin-top:10px}
+.case-cover img{width:100%;aspect-ratio:16/8;object-fit:cover}
+/* a dark band fades up from the bottom of every cover so the white brand
+   name stays readable whatever the cover picture holds — the covers are
+   bright illustrations and a soft text-shadow alone was not enough */
+.case-cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,.2) 55%,rgba(0,0,0,0));pointer-events:none}
+.case-name{position:absolute;z-index:1;left:clamp(16px,3.5vw,48px);bottom:clamp(12px,2.6vw,34px);font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(42px,8.5vw,118px);line-height:.92;text-transform:uppercase;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.55);margin:0}
+.case-cat{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-top:24px}
+.case-sec{padding:58px 0 0}
+.case-sec h2{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(34px,5vw,56px);text-transform:uppercase;line-height:.95;color:var(--accent)}
+.case-sec p{color:var(--muted);font-size:1.08rem;max-width:46em;margin:18px 0 0}
+.case-year{margin-top:48px}
+.case-year span{display:block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.case-year b{font-size:1.35rem;font-weight:700;border-bottom:3px solid var(--accent);padding-bottom:5px}
+.case-svcs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.case-svcs span{border:2px solid var(--accent);color:var(--accent);border-radius:999px;padding:9px 18px;font-weight:600;font-size:.92rem}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3.4vw,44px);margin-top:42px}
+.gal figure{margin:0;border-radius:20px;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.gal figure:hover img{transform:scale(1.03)}
+.gal .tall img{aspect-ratio:4/5}
+.gal .sq img{aspect-ratio:4/3}
+.gal .wide{grid-column:1/-1}
+.gal .wide img{aspect-ratio:16/8}
+@media(max-width:640px){.gal{grid-template-columns:1fr}.gal .wide{grid-column:auto}}
+.more-works{margin-top:84px;border-top:1px solid var(--line);padding-top:46px}
+.more-works h2{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(38px,6vw,76px);text-transform:uppercase;line-height:.95}
+.mw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,36px);margin-top:36px}
+@media(max-width:760px){.mw-grid{grid-template-columns:1fr}}
+.mw-card{text-decoration:none;display:block}
+.mw-card .ph{display:block;border-radius:18px;overflow:hidden}
+.mw-card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .4s ease}
+.mw-card:hover img{transform:scale(1.03)}
+.mw-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:14px}
+.mw-t b{display:block;font-size:1.3rem;font-weight:700;text-transform:uppercase;color:var(--accent);line-height:1.15}
+.mw-t i{display:block;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.mw-arr{width:42px;height:42px;flex:none;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700}
+.case-live{margin-top:54px}
+/* testimonials — exact Two26 deck: small black "TESTIMONIALS" label top-left,
+   huge centred heading with the orange wordmark overlapping its centre, then a
+   full-width orange panel holding a STACKED DECK — one cream card readable in
+   the centre, the rest fanned behind showing only their backs/edges. Five short
+   lines on the panel's right edge mark progress. A black disc with a white
+   up-arrow follows the mouse over the panel and hides over the active card.
+   Content stays honest: real project outcome lines under real project names. */
+.t-note{margin:26px auto 0;max-width:44em;text-align:center;color:var(--muted);font-size:1.02rem}
+.t-head{position:relative}
+/* the wordmark sits on its own cream chip with an orange outline, so it reads
+   clearly against the black headline instead of clashing with the letters */
+.t-wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);font-family:"Anton",sans-serif;font-size:clamp(1.25rem,2.8vw,1.9rem);text-transform:uppercase;color:var(--accent);white-space:nowrap;z-index:2;background:var(--bg);border:2.5px solid var(--accent);border-radius:999px;padding:9px 24px;box-shadow:0 12px 26px rgba(0,0,0,.16)}
+.t-panel{position:relative;background:var(--accent);border-radius:28px;padding:clamp(38px,5.5vw,68px) clamp(18px,4vw,56px) clamp(64px,7vw,84px);margin-top:48px;overflow:hidden}
+.t-stack{display:grid;justify-items:center;max-width:1120px;margin:0 auto;cursor:grab;touch-action:pan-y}
+.t-stack:active{cursor:grabbing}
+.tcard2{grid-area:1/1;width:min(62%,700px);background:var(--bg);border:2px solid #1D4ED8;border-radius:22px;padding:clamp(28px,4vw,46px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;box-shadow:0 24px 50px rgba(0,0,0,.20);transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .55s}
+@media(max-width:760px){.tcard2{width:88%}}
+.tcard2[data-pos="0"]{transform:none;z-index:5;opacity:1}
+.tcard2[data-pos="1"]{transform:rotate(3.5deg) translate(16px,12px);z-index:4}
+.tcard2[data-pos="2"]{transform:rotate(-4deg) translate(-16px,20px);z-index:3}
+.tcard2[data-pos="3"]{transform:rotate(6.5deg) translate(26px,28px);z-index:2}
+.tcard2[data-pos="4"]{transform:rotate(-7.5deg) translate(-26px,34px);z-index:1}
+.tcard2[data-pos="1"] .t-in,.tcard2[data-pos="2"] .t-in,.tcard2[data-pos="3"] .t-in,.tcard2[data-pos="4"] .t-in{opacity:0}
+.t-in{display:flex;flex-direction:column;align-items:center;gap:16px;flex:1;transition:opacity .3s}
+.tcard2 h3{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(1.85rem,3.8vw,2.9rem);line-height:1.04;text-transform:none;color:var(--accent);letter-spacing:.005em}
+.tcard2 p{color:var(--accent);opacity:.88;margin:0;flex:1;font-size:1.06rem}
+.t-who{display:flex;flex-direction:column;align-items:center;gap:6px}
+.t-photo{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);margin-bottom:4px}
+.t-who b{font-family:"Anton",sans-serif;font-weight:400;color:var(--accent);text-transform:uppercase;font-size:1.35rem;letter-spacing:.02em;line-height:1.05}
+.t-who i{font-style:normal;font-size:.95rem;color:var(--accent);opacity:.85}
+.t-who .t-case{font-weight:700;text-decoration:none;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px;margin-top:8px}
+.t-who .t-case:hover{color:var(--ink);border-color:var(--ink)}
+.t-prog{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:row;align-items:flex-end;gap:9px;z-index:6}
+.t-prog i{display:block;width:4px;height:15px;border-radius:2px;background:rgba(255,255,255,.45);transition:height .3s,background .3s}
+.t-prog i.on{height:32px;background:#fff}
+.tcard2 .hrt{color:#D92323}
+.t-arrow{position:fixed;left:0;top:0;width:90px;height:90px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;z-index:90;pointer-events:none;opacity:0;transition:opacity .25s}
+.t-arrow.on{opacity:1}
+@media(pointer:coarse){.t-arrow{display:none}}
+/* process */
+.step{display:grid;grid-template-columns:120px 1fr auto;gap:8px 26px;align-items:baseline;border-top:1px solid var(--line);padding:30px 0}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step .num{font-family:"Anton",sans-serif;font-size:clamp(2rem,4vw,3.2rem);color:var(--accent);line-height:1}
+.step h3{font-size:clamp(1.5rem,2.8vw,2.15rem);font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+.step p{color:var(--muted);margin:6px 0 0;max-width:38em}
+.step .what{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:right}
+@media(max-width:640px){.step{grid-template-columns:64px 1fr}.step .what{display:none}}
+.steps-wrap{margin-top:54px}
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,72px);margin-top:48px}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.avail-line{display:inline-flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.avail-line i{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none;animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(37,99,235,0)}100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}}
+.direct p{color:var(--muted);margin:14px 0 22px;max-width:30em}
+.dlink{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:16px 2px;text-decoration:none;font-weight:700;min-height:56px}
+.dlink:first-of-type{border-top:1px solid var(--line)}
+.dlink:hover{color:var(--accent)}
+.dlink span:first-child{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);flex:none}
+.dlink span:last-child{text-align:right;overflow-wrap:anywhere}
+/* contact form — redesigned brief card: pink paper in a hard black frame
+   with an offset ink shadow, an orange header band, numbered mono labels,
+   a two-column field grid and panelled choice groups — the site's poster
+   language, tightened into something that reads as a proper document.
+   NO white anywhere in the form: the whole site runs on cream, pink,
+   orange and black, so the card is pink and the fields sit on it in cream */
+#briefForm{position:relative;background:var(--pink);border:2.5px solid var(--ink);border-radius:20px;box-shadow:14px 14px 0 var(--ink);display:flex;flex-direction:column}
+.form-badge{position:absolute;top:-17px;right:26px;z-index:2;background:var(--ink);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 15px;border-radius:999px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--accent);white-space:nowrap}
+.form-head{background:var(--accent);border-bottom:2.5px solid var(--ink);border-radius:17px 17px 0 0;padding:24px clamp(24px,3.5vw,38px) 21px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.form-title{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(1.5rem,2.8vw,1.95rem);text-transform:uppercase;margin:0;line-height:1;color:#fff;letter-spacing:.01em}
+.form-title .acc{color:var(--ink)}
+.form-time{font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;border:1.5px solid rgba(255,255,255,.9);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.form-body{padding:clamp(26px,3.5vw,38px);display:flex;flex-direction:column;gap:26px}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
+@media(max-width:640px){.f-grid{grid-template-columns:1fr}}
+.f-span{grid-column:1/-1}
+/* each label hugs its own field: numbered chip, then an even 8px gap to the
+   field below it — no label can be mistaken for the box before it */
+.f-label{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.f-num{background:var(--accent);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.05em;padding:3px 7px;border-radius:6px;flex:none}
+input[type="text"],input[type="email"],textarea{font-family:"Switzer",sans-serif;font-size:1rem;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:15px 16px;width:100%;transition:border-color .2s,box-shadow .2s}
+/* the two dropdowns wear the same uniform as the text fields — same frame,
+   same paper, same focus shadow — with a small orange chevron of their own */
+select{font-family:"Switzer",sans-serif;font-size:1rem;color:var(--ink);background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%232563EB' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:14px;border:2px solid var(--ink);border-radius:10px;padding:15px 44px 15px 16px;width:100%;min-height:54px;appearance:none;-webkit-appearance:none;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+select:focus{outline:none;border-color:var(--accent);box-shadow:5px 5px 0 var(--ink)}
+input::placeholder,textarea::placeholder{color:rgba(0,0,0,.38)}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:5px 5px 0 var(--ink)}
+textarea{min-height:118px;resize:vertical}
+.f-panel{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.f-panel .f-label{margin-bottom:13px}
+.checks,.radios{display:flex;flex-wrap:wrap;gap:9px}
+.checks label,.radios label{display:inline-flex;align-items:center;gap:9px;background:var(--bg);border:2px solid var(--ink);border-radius:999px;padding:10px 16px;font-weight:600;font-size:.92rem;cursor:pointer;min-height:44px;transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.checks label:hover,.radios label:hover{border-color:var(--accent);transform:translateY(-1px)}
+.checks label:focus-within,.radios label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.checks input,.radios input{accent-color:var(--accent);width:17px;height:17px;margin:0;flex:none}
+.checks label:has(input:checked),.radios label:has(input:checked){border-color:var(--ink);background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--accent)}
+.form-foot{border-top:2px dashed rgba(0,0,0,.28);padding-top:24px;display:flex;flex-direction:column;gap:14px}
+form .btn-pill{border:0;cursor:pointer;font-family:"Switzer",sans-serif;font-size:1.02rem;justify-content:center;width:100%;gap:12px;min-height:60px;padding:16px 28px}
+form .btn-pill .arr-c2{width:36px;height:36px;flex:none;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;transition:transform .3s}
+form .btn-pill:hover .arr-c2{background:#fff;color:var(--accent);transform:translate(2px,-2px)}
+.form-note{font-size:.88rem;color:var(--muted);margin:0;display:flex;gap:9px;align-items:flex-start}
+.form-note::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);flex:none;margin-top:7px}
+@media(max-width:640px){#briefForm{box-shadow:9px 9px 0 var(--ink)}.form-badge{right:14px;font-size:.6rem;padding:8px 12px}.form-head{padding-top:26px}}
+.dlink{transition:color .25s,padding-left .25s}
+.dlink:hover{padding-left:10px}
+/* faq — Two26 style: two columns on cream. Left: label, huge heading, and a
+   small animated scene (laptop, coffee, dotted line) with a big orange arrow pointing down at it. Right: questions
+   as pill rows; one answer always open; the answer sits in its own outlined
+   speech-bubble box, indented, with an orange "DS" circle on its edge */
+/* FAQ layout (restored): two columns — heading and scene on the LEFT,
+   questions on the RIGHT, stacking on phones. Only the one label line
+   above the columns ("Frequently asked questions") sits centred; the
+   brief asked for that single line centred, not the whole section */
+.faq-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(34px,5vw,64px);align-items:start}
+@media(max-width:860px){.faq-wrap{grid-template-columns:1fr}}
+.faq-h{text-align:left}
+.faq-cat{position:relative;margin:36px 0 0;max-width:340px}
+.faq-cat img{width:100%;border-radius:20px}
+/* the FAQ scene: laptop code glows, the cursor blinks, steam rises off the
+   coffee and the dotted line marches underneath — all in the flat style */
+.faq-cat .scene{width:100%;height:auto;display:block}
+.scene .steam{animation:steamrise 2.6s ease-in-out infinite}
+.scene .steam.s2{animation-delay:1.3s}
+@keyframes steamrise{0%{opacity:0;transform:translateY(4px)}35%{opacity:1}100%{opacity:0;transform:translateY(-5px)}}
+.scene .cursor{animation:blinkc 1.1s steps(1) infinite}
+@keyframes blinkc{0%,55%{opacity:1}56%,100%{opacity:0}}
+.scene .march{animation:march 1.1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-13}}
+.faq-cat .big-arrow{position:absolute;top:-30px;right:6%;width:clamp(44px,5vw,64px);transform:rotate(8deg)}
+.faq-list{display:flex;flex-direction:column;width:100%}
+.faq-item{margin-bottom:14px}
+.faq-q{width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:17px 26px;font-family:"Switzer",sans-serif;font-weight:600;font-size:1.08rem;color:var(--ink);cursor:pointer;min-height:58px;transition:border-color .25s}
+.faq-q:hover{border-color:var(--ink)}
+.faq-item.open .faq-q{border-color:var(--accent);border-width:2px}
+.faq-a{display:none;position:relative;margin:14px 6px 12px;border:1.5px solid var(--line);border-radius:20px;padding:22px 26px;background:var(--white);text-align:left}
+.faq-item.open .faq-a{display:block}
+.faq-a p{color:var(--muted);margin:0;font-size:1.02rem;max-width:38em}
+.ds-badge{position:absolute;top:-17px;right:-8px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-family:"Anton",sans-serif;font-size:.95rem;display:flex;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:0 8px 18px rgba(37,99,235,.35)}
+/* footer — Two26 style: full orange block, faint wavy pattern, white headline,
+   black Let's Talk pill, two link columns, giant cream wordmark cut off at the bottom */
+footer{position:relative;background:var(--accent);color:#fff;padding:90px 0 0;overflow:hidden;margin-top:20px}
+footer::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 14 Q30 2 60 14 T120 14' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E") repeat;opacity:.08;pointer-events:none}
+footer .wrap{position:relative;z-index:1}
+@media(max-width:900px){footer{padding-top:60px}}
+footer h2{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(2.8rem,8vw,6.4rem);line-height:.95;text-transform:uppercase;max-width:11em;color:#fff}
+footer h2 .acc{color:var(--pink)}
+.foot-cta{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;margin-top:36px}
+.foot-mail-label{display:block;font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:6px}
+.foot-mail{font-weight:700;font-size:1.1rem;text-decoration:none;border-bottom:2px solid #fff;padding-bottom:3px;display:inline-flex;align-items:center;min-height:44px;color:#fff}
+.foot-mail:hover{color:var(--pink);border-color:var(--pink)}
+.foot-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:560px;border-top:1px solid rgba(255,255,255,.35);margin-top:56px;padding-top:28px}
+.foot-cols h3{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);margin:0 0 10px}
+.foot-cols a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:700;color:#fff}
+.foot-cols a:hover{color:var(--pink)}
+.foot-fine{color:rgba(255,255,255,.78);font-size:.86rem;margin-top:34px;max-width:70em}
+.foot-fine a{color:inherit}
+.foot-base{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:44px}
+.foot-hand{font-weight:700;font-size:.95rem;margin:0;line-height:1.45}
+.foot-hand-sub{font-weight:500;font-size:.88rem;color:rgba(255,255,255,.85)}
+.foot-dev{margin:18px 0 0;font-size:.92rem;font-weight:600;color:#fff}
+.foot-dev a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.foot-dev a:hover{color:var(--pink)}
+.motion-toggle{background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;cursor:pointer;min-height:44px}
+.motion-toggle:hover{background:#fff;color:var(--accent)}
+.foot-giant{font-family:"Anton",sans-serif;font-size:clamp(96px,18.5vw,268px);line-height:.78;text-align:center;text-transform:uppercase;color:var(--bg);transform:translateY(16%);margin-top:26px;white-space:nowrap}
+/* on phones the 96px floor made "DROP START" wider than the screen and the
+   final T was cut off — size it from the screen width instead, so the whole
+   wordmark always fits inside, every letter visible */
+@media(max-width:640px){.foot-giant{font-size:15.5vw}}
+/* ---------- curved marquee shape, picture strip, work cards, see-all ---------- */
+.strip-zone{overflow:hidden;padding:8px 0 4px}
+.strip-track{display:flex;width:max-content;animation:scrollx 32s linear infinite}
+.strip-track img{height:clamp(215px,30vw,345px);width:clamp(295px,40vw,470px);object-fit:cover;border-radius:18px;margin-right:18px}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,44px);margin-top:52px}
+@media(max-width:760px){.wgrid{grid-template-columns:1fr}}
+.wcard a.ph{display:block;overflow:hidden;border-radius:20px}
+.wcard .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .4s ease}
+.wcard a.ph:hover img{transform:scale(1.03)}
+.wrow{display:flex;align-items:center;gap:14px;margin-top:16px}
+.wlogo{width:46px;height:46px;flex:none;border-radius:50%;background:var(--ink);color:#fff;font-family:"Anton",sans-serif;font-size:1.15rem;display:inline-flex;align-items:center;justify-content:center}
+.wt{flex:1;min-width:0}
+.wt b{display:block;font-family:"Anton",sans-serif;font-weight:400;font-size:1.3rem;text-transform:uppercase;color:var(--ink);line-height:1.05;letter-spacing:.01em}
+.wt i{display:block;font-style:normal;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+.wgo{width:46px;height:46px;flex:none;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:700;text-decoration:none;transition:transform .25s,background .25s}
+.wgo:hover{background:var(--ink);transform:translate(2px,-2px)}
+.see-all{position:relative;text-align:center;margin-top:clamp(60px,7vw,96px)}
+.see-big{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(38px,6.4vw,90px);line-height:.96;text-transform:uppercase;color:var(--accent);max-width:13em;margin:0 auto}
+/* the "There's more" pill does NOT arrive with the headline — it pops in only
+   after the reader has scrolled past the line (JS adds .in, see script) */
+.bpill2{position:absolute;z-index:2;background:var(--ink);color:var(--white);font-weight:500;font-size:clamp(.74rem,1.4vw,.95rem);padding:11px 22px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.14);opacity:0;transform:rotate(-4deg) translateY(16px) scale(.85);transition:opacity .5s ease,transform .5s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.bpill2.in{opacity:1;transform:rotate(-4deg) translateY(0) scale(1)}
+.bpill2.b2{top:31%;left:2%}
+html.reduced-motion .bpill2{opacity:1;transform:rotate(-4deg)}
+@media (prefers-reduced-motion: reduce){.bpill2{opacity:1;transform:rotate(-4deg)}}
+@media(max-width:640px){.bpill2{padding:8px 14px}.bpill2.b2{left:0}}
+.see-btn{text-align:center;margin-top:40px}
+.squig{display:block;margin:16px auto 0;width:min(320px,60vw);height:auto}
+.hello-line{text-align:center;font-weight:600;font-size:clamp(1.2rem,2.4vw,1.65rem);margin:16px 0 0}
+.allp-name{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(48px,8.5vw,110px);line-height:.92;text-transform:uppercase;color:var(--accent);margin-top:34px}
+html.reduced-motion .strip-track{animation:none}
+@media (prefers-reduced-motion: reduce){.strip-track{animation:none}.tcard2{transition:none}}
+/* ---------- motion ---------- */
+html.reduced-motion .frame{opacity:0!important;animation:none!important}
+html.reduced-motion .frame.f-wa{opacity:1!important}
+@media (prefers-reduced-motion: reduce){.frame{opacity:0!important}.frame.f-wa{opacity:1!important}}
+/* reveal-on-scroll hiding is OPT-IN BY THE REVEAL SCRIPT ITSELF: it
+   adds .rv-on to <html> only when it is alive and has set up both the
+   observer and its timed rescue. The old rule hid .rv behind the head
+   script's .js class — if the main script then failed on a visitor's
+   phone, every .rv section stayed invisible forever (blank screens in
+   the user's Netlify screenshots). No script, no hiding: content
+   simply stands on the page. */
+.rv-on .rv{opacity:0;transform:translateY(24px);transition:opacity .56s cubic-bezier(.22,1,.36,1),transform .56s cubic-bezier(.22,1,.36,1)}
+.rv-on .rv.in{opacity:1;transform:none}
+html.reduced-motion *,html.reduced-motion *::before,html.reduced-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html.reduced-motion .rv,html.reduced-motion .rv-on .rv{opacity:1;transform:none}
+html.reduced-motion .curve-track{animation:none}
+html.reduced-motion .about-big .w{color:var(--ink)}
+html.reduced-motion .about-track{height:auto}
+html.reduced-motion .about-pin{position:static;height:auto;padding:64px 0}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .rv,.rv-on .rv{opacity:1;transform:none}
+  #loader{display:none}
+  .about-big .w{color:var(--ink)}
+  .about-track{height:auto}
+  .about-pin{position:static;height:auto;padding:64px 0}
+}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="l-stage">
+    <div class="pw-box">
+      <span class="pw-word">DropStart Digital</span>
+      <span class="pw-cover" aria-hidden="true"></span>
+      <span class="pw-track" aria-hidden="true"><svg class="pw-pencil" viewBox="0 0 60 60" focusable="false"><polygon points="15,37 41,11 49,19 23,45" fill="#2563EB" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/><polygon points="4,56 15,37 23,45" fill="#BFDBFE" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/><polygon points="4,56 9.5,46.5 13.5,50.5" fill="#141414"/><polygon points="41,11 44.5,7.5 52.5,15.5 49,19" fill="#C9CDD2" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/><polygon points="44.5,7.5 47.5,4.5 55.5,12.5 52.5,15.5" fill="#DBEAFE" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
+    </div>
+    <span class="pw-line" aria-hidden="true"></span>
+  </div>
+</div>
+<script>
+/* loader failsafe, placed directly under the loader on purpose: it runs the
+   moment this part of the page arrives, long before the main scripts at the
+   end of the body. Whatever happens later — a slow network, a stalled
+   script — the pink loader screen can never trap the visitor: it removes
+   itself on the same schedule as its CSS fade, and instantly on the first
+   tap or scroll if that moment has already passed. */
+(function(){
+  var l=document.getElementById('loader'); if(!l) return;
+  var t0=Date.now();
+  function kill(){ if(l && l.parentNode) l.parentNode.removeChild(l); }
+  setTimeout(kill,2900);
+  function early(){ if(Date.now()-t0>2350) kill(); }
+  window.addEventListener('touchstart',early,{passive:true});
+  window.addEventListener('wheel',early,{passive:true});
+  window.addEventListener('keydown',early);
+})();
+</script>
+
+<header>
+  <div class="wrap bar">
+    <nav class="navpills" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About us</a>
+    </nav>
+    <a class="wordmark" href="#top" aria-label="Drop Start Digital — home">Drop Start</a>
+    <div class="bar-right">
+      <span class="hours">Monday–Friday<br />Drop us a line</span>
+      <a class="btn-talk" href="#contact">Let&rsquo;s Talk <span class="arr-c">↗</span></a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">☰</button>
+  </div>
+  <div class="wrap mobile-menu" id="mobileMenu">
+    <a href="#work">Work</a>
+    <a href="#about">About us</a>
+    <a href="#services">Services</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#process">Process</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Let&rsquo;s Talk ↗</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO — Two26 layout: centred headline, black pills overlapping, walkers below -->
+  <div class="hero wrap">
+    <div class="hero-stage">
+      <h1><span class="line"><span>Websites</span></span><span class="line"><span>That Take</span></span><span class="line"><span>Orders.</span></span></h1>
+      <span class="bpill p1">Independent software house</span>
+      <span class="bpill p2">Websites, apps &amp; AI</span>
+      <span class="bpill p3">No funny business</span>
+    </div>
+    <div class="hero-ctas">
+      <a class="btn-pill" href="#work">See our work ↓</a>
+      <a class="link-arrow" href="#contact">Start a project →</a>
+    </div>
+    <div class="illo" aria-hidden="true">
+      <span class="loop l"></span><span class="loop r"></span>
+      <div class="walk-bob">
+        <img decoding="async" class="frame f-wa" fetchpriority="high" src="assets/hero-walk-a.webp" alt="" width="1760" height="576" />
+        <img decoding="async" class="frame f-wm" src="assets/hero-walk-mid.webp" alt="" width="1760" height="576" />
+        <img decoding="async" class="frame f-wb" src="assets/hero-walk-b.webp" alt="" width="1760" height="576" />
+        <img decoding="async" class="frame f-oa" src="assets/hero-walk-outline-a.webp" alt="" width="1760" height="576" />
+        <img decoding="async" class="frame f-ob" src="assets/hero-walk-outline-b.webp" alt="" width="1760" height="576" />
+      </div>
+    </div>
+  </div>
+
+  <!-- CURVED MARQUEE — Two26 style: thick arched orange band, text rides the curve on a textPath -->
+  <div class="curve-zone">
+    <svg class="curve-svg" viewBox="0 0 1200 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Good looks included — let&rsquo;s make it make sense">
+      <path d="M0 116 Q600 -16 1200 116 L1200 198 Q600 66 0 198 Z" fill="#2563EB" />
+      <defs><path id="mqPath" d="M-2400 176 Q-1800 44 -1200 176 Q-600 308 0 176 Q600 44 1200 176 Q1800 308 2400 176" fill="none" /></defs>
+      <text class="mq-text"><textPath id="mqTp" href="#mqPath" startOffset="0"><tspan>Let&rsquo;s make it make sense • Good looks included • </tspan><tspan>Let&rsquo;s make it make sense • Good looks included • </tspan><tspan>Let&rsquo;s make it make sense • Good looks included • </tspan><tspan>Let&rsquo;s make it make sense • Good looks included • </tspan><tspan>Let&rsquo;s make it make sense • Good looks included • </tspan><tspan>Let&rsquo;s make it make sense • Good looks included • </tspan></textPath></text>
+    </svg>
+  </div>
+
+  <!-- ABOUT — Two26 style: one full screen, pinned while its words fill -->
+  <section id="about">
+    <div class="about-track" id="aboutTrack">
+      <div class="about-pin">
+        <div class="wrap">
+          <p class="label-c rv">A bit about us</p>
+          <div class="about-stage rv">
+            <p class="about-big" id="aboutBig">We believe good work needs focus. That&rsquo;s why we keep our team small and our involvement high, because the people you talk to are the people who design and build it. We build websites and apps from scratch, or make the ones you have better.</p>
+            <span class="opill o1">Professional overthinkers</span>
+            <span class="opill o2">Nerding out on code</span>
+            <span class="opill o3">Allergic to generic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PICTURE STRIP — Two26 style: a moving strip of pictures after About -->
+  <div class="strip-zone" aria-hidden="true">
+    <div class="strip-track" id="stripTrack">
+      <img decoding="async" src="assets/about-1-cafe.jpeg" alt="" loading="lazy" />
+      <img decoding="async" src="assets/about-2-bakery.jpeg" alt="" loading="lazy" />
+      <img decoding="async" src="assets/about-3-restaurant.jpeg" alt="" loading="lazy" />
+      <img decoding="async" src="assets/about-4-boutique.jpeg" alt="" loading="lazy" />
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work" style="padding-top:20px">
+    <div class="wrap">
+      <p class="label-l rv">Featured projects</p>
+      <h2 class="sec-h rv">Selected<br />Works</h2>
+
+            <div class="wgrid">
+        <article class="wcard rv"><a class="ph" href="#/work/food-cravings" aria-label="Food Cravings — read the case study"><img decoding="async" src="assets/work-1-food-cravings.jpeg" alt="Food Cravings — illustrated cover: pizza, burger, phone ordering and a delivery scooter" loading="lazy" /></a><div class="wrow"><span class="wlogo" aria-hidden="true">F</span><span class="wt"><b>Food Cravings</b><i>Food &amp; Beverage</i></span><a class="wgo" href="#/work/food-cravings" aria-label="Food Cravings — case study">↗</a></div></article>
+        <article class="wcard rv"><a class="ph" href="#/work/aurelle" aria-label="AURELLE — read the case study"><img decoding="async" src="assets/work-2-aurelle.jpeg" alt="AURELLE — illustrated cover: elegant dresses on a rack" loading="lazy" /></a><div class="wrow"><span class="wlogo" aria-hidden="true">A</span><span class="wt"><b>AURELLE</b><i>Fashion</i></span><a class="wgo" href="#/work/aurelle" aria-label="AURELLE — case study">↗</a></div></article>
+        <article class="wcard rv"><a class="ph" href="#/work/shurmble" aria-label="Shurmble — read the case study"><img decoding="async" src="assets/work-3-shurmble.jpeg" alt="Shurmble — illustrated cover: a stack of chunky cookies and a cookie box" loading="lazy" /></a><div class="wrow"><span class="wlogo" aria-hidden="true">S</span><span class="wt"><b>Shurmble</b><i>Retail</i></span><a class="wgo" href="#/work/shurmble" aria-label="Shurmble — case study">↗</a></div></article>
+        <article class="wcard rv"><a class="ph" href="#/work/fede" aria-label="Fede by Iman — read the case study"><img decoding="async" src="assets/work-4-fede.jpeg" alt="Fede by Iman — illustrated cover: salt bread and croissants" loading="lazy" /></a><div class="wrow"><span class="wlogo" aria-hidden="true">F</span><span class="wt"><b>Fede by Iman</b><i>Bakery</i></span><a class="wgo" href="#/work/fede" aria-label="Fede by Iman — case study">↗</a></div></article>
+        <article class="wcard rv"><a class="ph" href="#/work/cookie-jar" aria-label="The Cookie Jar by Noori — read the case study"><img decoding="async" src="assets/work-5-cookie-jar.jpeg" alt="The Cookie Jar by Noori — illustrated cover: a glass jar full of cookies" loading="lazy" /></a><div class="wrow"><span class="wlogo" aria-hidden="true">C</span><span class="wt"><b>The Cookie Jar by Noori</b><i>Bakery</i></span><a class="wgo" href="#/work/cookie-jar" aria-label="The Cookie Jar by Noori — case study">↗</a></div></article>
+      </div>
+
+      <div class="see-all rv">
+        <p class="see-big">We could keep going, but there&rsquo;s a whole page for that.</p>
+        <span class="bpill2 b2" id="seePill">There&rsquo;s more</span>
+      </div>
+      <div class="see-btn rv"><a class="btn-talk" href="#/all-projects">See all projects <span class="arr-c">↗</span></a></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" style="padding-top:20px">
+    <div class="wrap">
+      <h2 class="sec-h rv">This is our<br />thing</h2>
+      <div class="svc-wrap" id="svcWrap">
+<svg class="svc-line" aria-hidden="true"><path class="base" d=""/><path class="prog" id="svcProg" d=""/><circle class="ball" id="svcBall" r="24" cx="-60" cy="-60" opacity="0"/><g id="svcPen" opacity="0"><path d="M0 0 L15 -54 L30 -47 L17 -3 Z" fill="#000"/><path d="M0 0 L6 -21 L17 -3 Z" fill="#2563EB"/><rect x="17" y="-62" width="14" height="11" rx="2" fill="#2563EB" transform="rotate(16 24 -56)"/></g></svg>
+<div class="svc2"><h3 class="svc-name"><span>Website</span><span>Development</span><svg class="sv" viewBox="0 0 96 68" aria-hidden="true" focusable="false"><rect class="wf" x="10" y="8" width="76" height="52" rx="7"/><line class="ln" x1="10" y1="22" x2="86" y2="22"/><circle class="ac" cx="19" cy="15" r="2.6"/><circle class="ac" cx="28" cy="15" r="2.6"/><path class="aci" d="M20 46 C32 31 42 55 54 41 C62 32 68 37 76 34"/><rect class="ac" x="20" y="50" width="56" height="4.5" rx="2.25"/></svg></h3><p class="svc-bub">Fast, search-friendly websites your customers can actually use.</p></div>
+<div class="svc2 alt"><h3 class="svc-name"><span>App</span><span>Development</span><svg class="sv" viewBox="0 0 96 68" aria-hidden="true" focusable="false"><rect class="wf" x="29" y="6" width="36" height="56" rx="8"/><line class="ln" x1="42" y1="54" x2="52" y2="54"/><rect class="ac" x="39" y="18" width="16" height="16" rx="4"/><circle class="ac" cx="67" cy="11" r="4"/><circle class="aci" cx="67" cy="11" r="8.5"/></svg></h3><p class="svc-bub">Simple apps for iOS, Android and the web, built around one job.</p></div>
+<div class="svc2"><h3 class="svc-name"><span>AI</span><span>Automation</span><svg class="sv" viewBox="0 0 96 68" aria-hidden="true" focusable="false"><rect class="wf" x="10" y="12" width="64" height="36" rx="10"/><path class="ln" d="M28 48 l0 11 l13 -11"/><circle class="ac" cx="27" cy="30" r="4"/><circle class="ac" cx="42" cy="30" r="4"/><circle class="ac" cx="57" cy="30" r="4"/><path class="aci" d="M85 6 v12 M79 12 h12"/></svg></h3><p class="svc-bub">AI that does the repetitive work — replies, bookings, stock and follow-ups.</p></div>
+<div class="svc2 alt"><h3 class="svc-name"><span>E-commerce</span><span>&amp; Shopify</span><svg class="sv" viewBox="0 0 96 68" aria-hidden="true" focusable="false"><path class="wf" d="M25 27 h46 l-4.5 31 a6 6 0 0 1 -6 5.2 h-25 a6 6 0 0 1 -6 -5.2 z"/><path class="aci" d="M38 27 v-3.5 a10 10 0 0 1 20 0 V27"/><rect class="ac" x="57" y="36" width="11" height="15" rx="2"/></svg></h3><p class="svc-bub">Stores that load fast, check out cleanly and are easy to run.</p></div>
+<div class="svc2"><h3 class="svc-name"><span>Online Ordering</span><span>Systems</span><svg class="sv" viewBox="0 0 96 68" aria-hidden="true" focusable="false"><path class="aci" d="M37 17 c-3 -4 3 -6 0 -10"/><path class="aci" d="M58 17 c-3 -4 3 -6 0 -10"/><path class="wf" d="M18 51 a30 23 0 0 1 60 0 z"/><circle class="ac" cx="48" cy="25" r="3.5"/><line class="ln" x1="11" y1="58" x2="85" y2="58"/></svg></h3><p class="svc-bub">Ordering straight from your site — no marketplace commission.</p></div>
+<div class="svc2 alt"><h3 class="svc-name"><span>UI/UX</span><span>Design</span><svg class="sv" viewBox="0 0 96 68" aria-hidden="true" focusable="false"><path class="aci" d="M13 54 C29 45 43 59 83 47"/><polygon class="wf" points="63,5 73,15 51,37 40,41 44,30"/><polygon class="ac" points="44,30 40,41 51,37"/></svg></h3><p class="svc-bub">Design that makes the next click obvious.</p></div>
+<div class="svc2"><h3 class="svc-name"><span>Custom Software</span><span>&amp; APIs</span><svg class="sv" viewBox="0 0 96 68" aria-hidden="true" focusable="false"><rect class="wf" x="7" y="25" width="19" height="19" rx="4"/><rect class="wf" x="70" y="25" width="19" height="19" rx="4"/><line class="aci" x1="26" y1="34.5" x2="70" y2="34.5"/><circle class="ac" cx="48" cy="34.5" r="4"/></svg></h3><p class="svc-bub">The awkward bit in the middle, built to fit your business.</p></div>
+<div class="svc2 alt"><h3 class="svc-name"><span>Maintenance</span><span>&amp; Support</span><svg class="sv" viewBox="0 0 96 68" aria-hidden="true" focusable="false"><rect class="ac" x="46" y="13" width="4" height="9" rx="1.5"/><rect class="ac" x="46" y="13" width="4" height="9" rx="1.5" transform="rotate(45 48 34)"/><rect class="ac" x="46" y="13" width="4" height="9" rx="1.5" transform="rotate(90 48 34)"/><rect class="ac" x="46" y="13" width="4" height="9" rx="1.5" transform="rotate(135 48 34)"/><rect class="ac" x="46" y="13" width="4" height="9" rx="1.5" transform="rotate(180 48 34)"/><rect class="ac" x="46" y="13" width="4" height="9" rx="1.5" transform="rotate(225 48 34)"/><rect class="ac" x="46" y="13" width="4" height="9" rx="1.5" transform="rotate(270 48 34)"/><rect class="ac" x="46" y="13" width="4" height="9" rx="1.5" transform="rotate(315 48 34)"/><circle class="wf" cx="48" cy="34" r="12.5"/><path class="aci" d="M42.5 34.5 l4 4 l7.5 -8"/></svg></h3><p class="svc-bub">We stay after launch — updates, fixes and small improvements.</p></div>
+<div class="svc2"><h3 class="svc-name"><span>SEO &amp;</span><span>Google Ranking</span><svg class="sv" viewBox="0 0 96 68" aria-hidden="true" focusable="false"><rect class="ac" x="17" y="38" width="9" height="20"/><rect class="ac" x="31" y="30" width="9" height="28"/><rect class="ac" x="45" y="22" width="9" height="36"/><line class="ln" x1="11" y1="59" x2="87" y2="59"/><path class="aci" d="M15 33 L33 23 L47 27 L76 9"/><path class="aci" d="M67 8.5 h9.5 V18"/></svg></h3><p class="svc-bub">Get found when customers search — the pages, speed and structure Google rewards.</p></div>
+<div class="svc2 alt"><h3 class="svc-name"><span>Logo &amp;</span><span>Brand Design</span><svg class="sv" viewBox="0 0 96 68" aria-hidden="true" focusable="false"><rect class="aci" x="25" y="10" width="46" height="48" rx="7"/><text class="ac" x="48" y="46" text-anchor="middle" font-family="Anton, sans-serif" font-size="27">D</text></svg></h3><p class="svc-bub">A logo and a look that match the quality of your work.</p></div>
+<div class="svc2"><h3 class="svc-name"><span>Digital Marketing</span><span>&amp; Social Media</span><svg class="sv" viewBox="0 0 96 68" aria-hidden="true" focusable="false"><path class="wf" d="M13 27 v15 h8 l31 15 V12 L21 27 z"/><line class="ln" x1="21" y1="42" x2="25" y2="56"/><path class="aci" d="M61 23 a15 15 0 0 1 0 24"/><path class="aci" d="M69.5 16.5 a25 25 0 0 1 0 37"/></svg></h3><p class="svc-bub">Posts, pages and campaigns that bring customers to the site we built.</p></div>
+<div class="svc2 alt"><h3 class="svc-name"><span>Domain, Hosting</span><span>&amp; Payments</span><svg class="sv" viewBox="0 0 96 68" aria-hidden="true" focusable="false"><circle class="wf" cx="35" cy="33" r="22"/><ellipse class="ln" cx="35" cy="33" rx="10" ry="22"/><line class="ln" x1="13" y1="33" x2="57" y2="33"/><rect class="ac" x="57" y="41" width="31" height="21" rx="3.5"/><line x1="57" y1="48.5" x2="88" y2="48.5" stroke="#fff" stroke-width="3"/></svg></h3><p class="svc-bub">The boring technical bits, done for you — domain, hosting, email and taking payments.</p></div>
+</div>
+<p class="list-end rv">Lost in the list? <a href="#contact">Tell us the problem</a> — we&rsquo;ll point at the one service that fixes it, and leave the other eleven in the drawer.</p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS — Two26 style. No client quotes exist yet, so the cards carry each
+       featured project's real outcome line under its real name — nothing invented. -->
+  <section id="testimonials" style="padding-top:20px">
+    <div class="wrap">
+      <p class="label-c rv">Testimonials</p>
+      <div class="t-head rv"><h2 class="sec-h">Apparently,<br />they like us</h2><span class="t-wm" aria-hidden="true">Drop Start</span></div>
+      <p class="t-note rv">Real client words will live here. Until the first reviews come in, we are not inventing any — so for now these cards carry what each featured project actually got, in our words, with the project&rsquo;s name on it.</p>
+      <div class="t-panel rv" id="tPanel">
+        <div class="t-stack" id="tStack">
+          <article class="tcard2" data-pos="0"><div class="t-in"><h3>Orders straight to the kitchen, no commission in between</h3><p>A full menu, mobile-first ordering and a checkout customers finish in seconds. Orders land straight with the restaurant — and not a single one pays marketplace commission. <span class="hrt" aria-hidden="true">♥</span></p><div class="t-who"><img decoding="async" class="t-photo" src="assets/work-1-food-cravings.jpeg" alt="" loading="lazy" /><b>Food Cravings</b><i>Food & Beverage · Online ordering</i><a class="t-case" href="#/work/food-cravings">See the case study</a></div></div></article>
+          <article class="tcard2" data-pos="1"><div class="t-in"><h3>Premium from the first scroll to checkout</h3><p>A store that feels premium from the first scroll to checkout — clean product layout, calm pages, and nothing standing in the way of buying.</p><div class="t-who"><img decoding="async" class="t-photo" src="assets/work-2-aurelle.jpeg" alt="" loading="lazy" /><b>AURELLE</b><i>Fashion · E-commerce</i><a class="t-case" href="#/work/aurelle">See the case study</a></div></div></article>
+          <article class="tcard2" data-pos="2"><div class="t-in"><h3>Rebuilt from what real customers actually said</h3><p>New colours, new type, best sellers up front and a box builder for custom cookie boxes — shaped by real customer feedback, then rebuilt properly.</p><div class="t-who"><img decoding="async" class="t-photo" src="assets/work-3-shurmble.jpeg" alt="" loading="lazy" /><b>Shurmble</b><i>Retail · Cookie store</i><a class="t-case" href="#/work/shurmble">See the case study</a></div></div></article>
+          <article class="tcard2" data-pos="3"><div class="t-in"><h3>A bakery, presented like a brand</h3><p>Salt bread, cookies and brownies, each with its own product page and real photography up front — a Karachi bakery shown the way a brand should be.</p><div class="t-who"><img decoding="async" class="t-photo" src="assets/work-4-fede.jpeg" alt="" loading="lazy" /><b>Fede by Iman</b><i>Food & Retail · Bakery</i><a class="t-case" href="#/work/fede">See the case study</a></div></div></article>
+          <article class="tcard2" data-pos="4"><div class="t-in"><h3>The full range, shown properly, in one place</h3><p>The whole cookie range on one website, so customers browse and order there — not by chasing posts on social media, one flavour at a time.</p><div class="t-who"><img decoding="async" class="t-photo" src="assets/work-5-cookie-jar.jpeg" alt="" loading="lazy" /><b>The Cookie Jar by Noori</b><i>Food & Retail · Bakery</i><a class="t-case" href="#/work/cookie-jar">See the case study</a></div></div></article>
+        </div>
+        <div class="t-prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="t-arrow" id="tArrow" aria-hidden="true">↑</div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" style="padding-top:20px">
+    <div class="wrap">
+      <p class="label-c rv">How it works</p>
+      <h2 class="sec-h rv">Four steps.<br />No mystery.</h2>
+      <div class="steps-wrap">
+        <div class="step rv"><span class="num">01</span><div><h3>Tell us</h3><p>A short call. We quote a fixed price and a date.</p></div><span class="what">Scope · Goals</span></div>
+        <div class="step rv"><span class="num">02</span><div><h3>Design</h3><p>You see the real design before we build anything — a free preview, not a promise.</p></div><span class="what">Look · Flow</span></div>
+        <div class="step rv"><span class="num">03</span><div><h3>Build</h3><p>We build, test on your phone, and fix what breaks.</p></div><span class="what">Code · Content</span></div>
+        <div class="step rv"><span class="num">04</span><div><h3>Launch &amp; look after</h3><p>We launch, watch it for a week, then stay on support.</p></div><span class="what">Live · Support</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding-top:20px">
+    <div class="wrap">
+      <p class="label-c rv">Start a project</p>
+      <h2 class="sec-h rv">Want to start<br />a new <span class="acc">project?</span></h2>
+      <p class="hello-line rv">or just say hello!</p>
+      <div class="contact-grid">
+        <div class="direct rv">
+          <span class="avail-line"><i></i> Taking new projects for December 2026</span>
+          <p>Tell us what your business needs. We write back with next steps — or reach us directly:</p>
+          <a class="dlink" href="https://wa.me/923013566203?text=Hi%20Drop%20Start%20Digital%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener"><span>WhatsApp</span><span>+92 301 3566203 →</span></a>
+          <a class="dlink" href="mailto:Dropstartdigital@gmail.com"><span>Email</span><span>Dropstartdigital@gmail.com →</span></a>
+          <a class="dlink" href="https://www.instagram.com/dropstartdigitalofficial/" target="_blank" rel="noopener"><span>Instagram</span><span>@dropstartdigitalofficial →</span></a>
+          <a class="dlink" href="https://mudasirpanhwer.netlify.app/" target="_blank" rel="noopener"><span>Full portfolio</span><span>50+ projects →</span></a>
+        </div>
+        <form id="briefForm" class="rv">
+          <div class="form-head">
+            <p class="form-title">The two-minute brief<span class="acc">.</span></p>
+            <span class="form-time">&plusmn; 2 min to fill</span>
+          </div>
+          <div class="form-body">
+            <div class="f-grid">
+              <div><label class="f-label" for="fName"><span class="f-num">01</span> Your name *</label><input id="fName" type="text" name="name" autocomplete="name" placeholder="e.g. Sarah Ahmed" required /></div>
+              <div><label class="f-label" for="fEmail"><span class="f-num">02</span> Email *</label><input id="fEmail" type="email" name="email" autocomplete="email" placeholder="you@yourbusiness.com" required /></div>
+              <div class="f-span"><label class="f-label" for="fBiz"><span class="f-num">03</span> Business / brand (optional)</label><input id="fBiz" type="text" name="business" placeholder="e.g. Sarah's Bakery" /></div>
+            </div>
+            <div class="f-grid">
+              <div><label class="f-label" for="fNeed"><span class="f-num">04</span> What do you need?</label><select id="fNeed" name="need"><option value="" selected>Choose one&hellip;</option><option value="Website">Website</option><option value="App">App</option><option value="AI Automation">AI Automation</option><option value="Shopify &amp; E-commerce">Shopify &amp; E-commerce</option><option value="Online Ordering">Online Ordering</option><option value="UI/UX">UI/UX</option><option value="Custom Software">Custom Software</option><option value="Support">Support</option></select></div>
+              <div><label class="f-label" for="fSize"><span class="f-num">05</span> Project size</label><select id="fSize" name="size"><option value="Starter — website only">Starter — website only</option><option value="Standard — website + ordering or store">Standard — website + ordering / store</option><option value="Custom — app or custom software">Custom — app or custom software</option><option value="Not sure yet" selected>Not sure yet</option></select></div>
+            </div>
+            <div><label class="f-label" for="fAbout"><span class="f-num">06</span> Tell us about it</label><textarea id="fAbout" name="details" placeholder="What do you sell, who are your customers, and what should your website or app do for you?"></textarea></div>
+            <div class="form-foot">
+              <button class="btn-pill" type="submit">Send it over <span class="arr-c2">↗</span></button>
+              <p class="form-note">This opens your email app with everything filled in — nothing is sent until you press send there.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:20px">
+    <div class="wrap">
+      <p class="label-c rv">Frequently asked questions</p>
+      <div class="faq-wrap">
+        <div class="faq-left rv">
+          <h2 class="sec-h faq-h">Things you<br />might <span class="acc">ask</span></h2>
+          <div class="faq-cat">
+            <svg class="big-arrow" viewBox="0 0 60 90" fill="none" aria-hidden="true"><path d="M30 4 C34 30 32 52 30 74 M30 74 L16 56 M30 74 L45 57" stroke="#2563EB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="scene" viewBox="0 0 340 252" role="img" aria-label="A little scene: a laptop with code on its screen, a coffee cup with steam rising, and the dotted line running underneath">
+              <rect x="0" y="0" width="340" height="252" rx="20" fill="#FFFFFF"/>
+              <path d="M40 40 v14 M33 47 h14" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M306 34 v11 M300.5 39.5 h11" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+              <path class="march" d="M-6 216 C60 198 110 234 170 218 S300 202 346 220" fill="none" stroke="#2563EB" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="0.1 12.9"/>
+              <rect x="58" y="62" width="164" height="114" rx="10" fill="#fff" stroke="#000" stroke-width="3"/>
+              <line x1="58" y1="84" x2="222" y2="84" stroke="#000" stroke-width="3"/>
+              <circle cx="72" cy="73" r="3.2" fill="#2563EB"/><circle cx="86" cy="73" r="3.2" fill="#000"/>
+              <rect x="74" y="97" width="52" height="7" rx="3.5" fill="#2563EB"/><rect x="132" y="97" width="30" height="7" rx="3.5" fill="#000"/>
+              <rect x="86" y="113" width="44" height="7" rx="3.5" fill="#000"/><rect x="136" y="113" width="58" height="7" rx="3.5" fill="#BFDBFE"/>
+              <rect x="74" y="129" width="30" height="7" rx="3.5" fill="#BFDBFE"/><rect x="110" y="129" width="48" height="7" rx="3.5" fill="#2563EB"/>
+              <rect x="86" y="145" width="62" height="7" rx="3.5" fill="#000"/><rect class="cursor" x="154" y="145" width="9" height="7" fill="#2563EB"/>
+              <rect x="46" y="176" width="188" height="11" rx="5.5" fill="#fff" stroke="#000" stroke-width="3"/>
+              <path class="steam" d="M266 106 c-5 -8 5 -12 0 -22" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round"/>
+              <path class="steam s2" d="M289 106 c-5 -8 5 -12 0 -22" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M252 126 h52 l-6 52 a8 8 0 0 1 -8 7 h-24 a8 8 0 0 1 -8 -7 z" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M255.5 147 h45 l-2.3 19 h-40.4 z" fill="#2563EB"/>
+              <path d="M304 136 c16 -2 16 24 0 24" fill="none" stroke="#000" stroke-width="3"/>
+              <line x1="246" y1="197" x2="312" y2="197" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="faq-list rv" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" type="button" aria-expanded="true">What kind of projects do you take on?</button>
+          <div class="faq-a"><p>Websites, apps, Shopify stores, online ordering systems, AI automation and custom software — if it lives on a screen and takes orders, we probably build it. The full list is in <a href="#services">our services</a>.</p><span class="ds-badge" aria-hidden="true">DS</span></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">How much is this going to cost?</button>
+          <div class="faq-a"><p>It depends on what the site has to do, so we don&rsquo;t guess. After a short call you get one fixed price before anything is built — and a free design preview, so you know what you are paying for.</p><span class="ds-badge" aria-hidden="true">DS</span></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">How long will it take?</button>
+          <div class="faq-a"><p>Every project gets a date with its quote, and we build to it. A simple website is quicker than a store with ordering; tell us what you need and the timeline comes back with the price.</p><span class="ds-badge" aria-hidden="true">DS</span></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Do you work with small businesses?</button>
+          <div class="faq-a"><p>Yep — they are the whole point. Every project on this page is a small business: a restaurant, two bakeries, a cookie store and a fashion store.</p><span class="ds-badge" aria-hidden="true">DS</span></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Our site already exists. It&rsquo;s just… not great.</button>
+          <div class="faq-a"><p>Then we rebuild it. Send us the link, we&rsquo;ll show you a free preview of the redesign first, and you only commit once you have seen it. Sometimes a site doesn&rsquo;t need burning down — just a fresh pair of eyes.</p><span class="ds-badge" aria-hidden="true">DS</span></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Do you disappear after launch?</button>
+          <div class="faq-a"><p>No. Support after launch is included, and maintenance is one of our twelve services — updates, backups, fixes and small improvements, by messaging us directly. No ticket queue, no vanishing act.</p><span class="ds-badge" aria-hidden="true">DS</span></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">We&rsquo;re on the other side of the world. Problem?</button>
+          <div class="faq-a"><p>Not at all. We build for businesses everywhere in the world and work remotely with all of them. If you can message us, we can build for you.</p><span class="ds-badge" aria-hidden="true">DS</span></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Can you build us an app — or automate the boring stuff?</button>
+          <div class="faq-a"><p>Both. Apps for iOS, Android and the web, and AI automation for the repetitive work — replies, bookings, stock, follow-ups. If a plain website would do the job better, we&rsquo;ll say so.</p><span class="ds-badge" aria-hidden="true">DS</span></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">What do you need from us to start?</button>
+          <div class="faq-a"><p>A short conversation, plus whatever you already have — menu, products, prices, photos if you have them. We handle the rest, and you see the design before anything is built.</p><span class="ds-badge" aria-hidden="true">DS</span></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Okay, what&rsquo;s with the dotted line?</button>
+          <div class="faq-a"><p>It&rsquo;s the route every project here takes — first sketch, first draft, build, launch — joined up one dot at a time. It trails the two walkers on our homepage the way we trail your project: right behind it, all the way to the end. No shortcuts, and the dots always connect.</p><span class="ds-badge" aria-hidden="true">DS</span></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CASE PAGES — opened from the work grid, Two26 style -->
+<article class="case" id="case-food-cravings" aria-label="Food Cravings — case study">
+<div class="case-bar"><div class="wrap case-bar-in"><a class="case-back-pill" href="#work">‹ Back to our work</a><a class="btn-talk" href="#contact">Let&rsquo;s Talk <span class="arr-c">↗</span></a></div></div>
+  <div class="wrap">
+    <div class="case-cover"><img loading="lazy" decoding="async" src="assets/work-1-food-cravings.jpeg" alt="Food Cravings — restaurant online ordering website" /><h2 class="case-name">Food Cravings</h2></div>
+    <p class="case-cat">Food &amp; Beverage · Online ordering</p>
+    <div class="case-sec"><h2>The Context</h2>
+<p>Food Cravings is a restaurant that needed a website of its own — not another marketplace listing. The full menu had to live on the site, look good enough to make people hungry, and end in an order, not a phone number.</p>
+<p>Most of its customers order from their phones, so the site had to be mobile-first: fast to open, easy to scan, and short to check out.</p>
+    </div>
+    <div class="case-year"><span>Project year</span><b>2026</b></div>
+    <div class="case-sec"><h2>The Solution</h2>
+<p>We built the ordering into the website itself. The full menu sits on the site with real food photography, and every dish leads to a checkout customers can finish in seconds — no app to install, no account to create first.</p>
+<p>Orders go straight to the kitchen. And because the order happens on the restaurant&rsquo;s own website, no marketplace takes a commission on it.</p>
+    <div class="case-svcs"><span>Online Ordering System</span><span>Website Development</span><span>UI/UX Design</span></div>
+    </div>
+    <div class="case-sec"><h2>The Pictures</h2>
+    <div class="gal">
+<figure class="sq"><img decoding="async" src="assets/case-1-food-cravings-realistic.jpeg" alt="Food Cravings — realistic photo of the restaurant" loading="lazy" /></figure>
+<figure class="sq"><img decoding="async" src="assets/cs-food-1.webp" alt="Food Cravings menu photo — burger and fries" loading="lazy" /></figure>
+<figure class="sq"><img decoding="async" src="assets/cs-food-2.webp" alt="Food Cravings menu photo — mozzarella sticks with dip" loading="lazy" /></figure>
+<figure class="sq"><img decoding="async" src="assets/cs-food-3.webp" alt="Food Cravings menu photo — grilled chicken salad bowl" loading="lazy" /></figure>
+<figure class="sq"><img decoding="async" src="assets/cs-food-4.webp" alt="Food Cravings menu photo — iced coffee and a milkshake" loading="lazy" /></figure>
+    </div>
+    </div>
+    <div class="more-works">
+      <h2>More works</h2>
+      <div class="mw-grid">
+        <a class="mw-card" href="#/work/aurelle"><span class="ph"><img decoding="async" src="assets/work-2-aurelle.jpeg" alt="AURELLE — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>AURELLE</b><i>Fashion · E-commerce</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+        <a class="mw-card" href="#/work/shurmble"><span class="ph"><img decoding="async" src="assets/work-3-shurmble.jpeg" alt="Shurmble — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>Shurmble</b><i>Retail · Cookie store</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+        <a class="mw-card" href="#/work/fede"><span class="ph"><img decoding="async" src="assets/work-4-fede.jpeg" alt="Fede by Iman — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>Fede by Iman</b><i>Food &amp; Retail · Bakery</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+      </div>
+    </div>
+    <div class="case-live">
+      <a class="btn-pill" href="https://foodcravingss.netlify.app/" target="_blank" rel="noopener">Visit live website ↗</a>
+    </div>
+  </div>
+</article>
+
+<article class="case" id="case-aurelle" aria-label="AURELLE — case study">
+<div class="case-bar"><div class="wrap case-bar-in"><a class="case-back-pill" href="#work">‹ Back to our work</a><a class="btn-talk" href="#contact">Let&rsquo;s Talk <span class="arr-c">↗</span></a></div></div>
+  <div class="wrap">
+    <div class="case-cover"><img loading="lazy" decoding="async" src="assets/work-2-aurelle.jpeg" alt="AURELLE — e-commerce store homepage" /><h2 class="case-name">AURELLE</h2></div>
+    <p class="case-cat">Fashion · E-commerce</p>
+    <div class="case-sec"><h2>The Context</h2>
+<p>AURELLE is a fashion label — &ldquo;quiet luxury, worn every day&rdquo; is how the brand describes itself. Its store had to feel the same way: calm, premium and confident, with nothing loud standing between the clothes and the customer.</p>
+<p>The brief was simple to say and hard to do: a store that feels premium from the first scroll to checkout.</p>
+    </div>
+    <div class="case-year"><span>Project year</span><b>2026</b></div>
+    <div class="case-sec"><h2>The Solution</h2>
+<p>We laid the store out like the brand. A quiet homepage, collections that are easy to browse, and product pages with a clean layout and nothing in the way of buying.</p>
+<p>The path from the first scroll to checkout stays short and obvious — the clothes do the talking, the site just stays out of the way.</p>
+    <div class="case-svcs"><span>E-commerce Store</span><span>UI/UX Design</span><span>Website Development</span></div>
+    </div>
+    <div class="case-sec"><h2>The Pictures</h2>
+    <div class="gal">
+<figure class="sq"><img decoding="async" src="assets/case-2-aurelle-realistic.jpeg" alt="AURELLE — realistic photo of the boutique" loading="lazy" /></figure>
+<figure class="wide"><img decoding="async" src="assets/work-aurelle.jpg" alt="AURELLE homepage — full view" loading="lazy" /></figure>
+<figure class="sq"><img decoding="async" src="assets/cs-aurelle-1.jpg" alt="AURELLE homepage — detail, left side" loading="lazy" /></figure>
+<figure class="sq"><img decoding="async" src="assets/cs-aurelle-2.jpg" alt="AURELLE homepage — detail, right side" loading="lazy" /></figure>
+    </div>
+    </div>
+    <div class="more-works">
+      <h2>More works</h2>
+      <div class="mw-grid">
+        <a class="mw-card" href="#/work/food-cravings"><span class="ph"><img decoding="async" src="assets/work-1-food-cravings.jpeg" alt="Food Cravings — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>Food Cravings</b><i>Food &amp; Beverage · Online ordering</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+        <a class="mw-card" href="#/work/shurmble"><span class="ph"><img decoding="async" src="assets/work-3-shurmble.jpeg" alt="Shurmble — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>Shurmble</b><i>Retail · Cookie store</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+        <a class="mw-card" href="#/work/cookie-jar"><span class="ph"><img decoding="async" src="assets/work-5-cookie-jar.jpeg" alt="The Cookie Jar by Noori — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>The Cookie Jar by Noori</b><i>Food &amp; Retail · Bakery</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+      </div>
+    </div>
+    <div class="case-live">
+      <a class="btn-pill" href="https://astonishing-cuchufli-cd97d0.netlify.app" target="_blank" rel="noopener">Visit live website ↗</a>
+    </div>
+  </div>
+</article>
+
+<article class="case" id="case-shurmble" aria-label="Shurmble — case study">
+<div class="case-bar"><div class="wrap case-bar-in"><a class="case-back-pill" href="#work">‹ Back to our work</a><a class="btn-talk" href="#contact">Let&rsquo;s Talk <span class="arr-c">↗</span></a></div></div>
+  <div class="wrap">
+    <div class="case-cover"><img loading="lazy" decoding="async" src="assets/work-3-shurmble.jpeg" alt="Shurmble — cookie store homepage" /><h2 class="case-name">Shurmble</h2></div>
+    <p class="case-cat">Retail · Cookie store</p>
+    <div class="case-sec"><h2>The Context</h2>
+<p>Shurmble sells cookies online. The first version of the store worked — but when real customers gave their feedback, the look of the site was the problem: colours and type that didn&rsquo;t match the cookies being sold.</p>
+<p>So this project is a rebuild, and the brief came from the customers themselves.</p>
+    </div>
+    <div class="case-year"><span>Project year</span><b>2026</b></div>
+    <div class="case-sec"><h2>The Solution</h2>
+<p>The store was rebuilt around that feedback: new colours, new type, and the layout rethought. Best sellers moved up front, where customers expect to find them.</p>
+<p>And because a cookie order is rarely one flavour, we added a box builder — customers put together their own custom box instead of choosing from fixed ones.</p>
+    <div class="case-svcs"><span>E-commerce &amp; Shopify</span><span>UI/UX Design</span><span>Website Development</span></div>
+    </div>
+    <div class="case-sec"><h2>The Pictures</h2>
+    <div class="gal">
+<figure class="sq"><img decoding="async" src="assets/case-3-shurmble-realistic.jpeg" alt="Shurmble — realistic photo of the cookie store" loading="lazy" /></figure>
+<figure class="tall"><img decoding="async" src="assets/cs-shurmble-1.jpg" alt="Shurmble rebuilt store — homepage hero" loading="lazy" /></figure>
+<figure class="tall"><img decoding="async" src="assets/cs-shurmble-2.jpg" alt="Shurmble rebuilt store — best sellers section" loading="lazy" /></figure>
+<figure class="sq"><img decoding="async" src="assets/cs-shurmble-3.jpg" alt="Shurmble rebuilt store — the box builder" loading="lazy" /></figure>
+    </div>
+    </div>
+    <div class="more-works">
+      <h2>More works</h2>
+      <div class="mw-grid">
+        <a class="mw-card" href="#/work/food-cravings"><span class="ph"><img decoding="async" src="assets/work-1-food-cravings.jpeg" alt="Food Cravings — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>Food Cravings</b><i>Food &amp; Beverage · Online ordering</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+        <a class="mw-card" href="#/work/aurelle"><span class="ph"><img decoding="async" src="assets/work-2-aurelle.jpeg" alt="AURELLE — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>AURELLE</b><i>Fashion · E-commerce</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+        <a class="mw-card" href="#/work/fede"><span class="ph"><img decoding="async" src="assets/work-4-fede.jpeg" alt="Fede by Iman — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>Fede by Iman</b><i>Food &amp; Retail · Bakery</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+      </div>
+    </div>
+    <div class="case-live">
+      <a class="btn-pill" href="https://sage-shortbread-9d8da4.netlify.app" target="_blank" rel="noopener">Visit live website ↗</a>
+    </div>
+  </div>
+</article>
+
+<article class="case" id="case-fede" aria-label="Fede by Iman — case study">
+<div class="case-bar"><div class="wrap case-bar-in"><a class="case-back-pill" href="#work">‹ Back to our work</a><a class="btn-talk" href="#contact">Let&rsquo;s Talk <span class="arr-c">↗</span></a></div></div>
+  <div class="wrap">
+    <div class="case-cover"><img loading="lazy" decoding="async" src="assets/work-4-fede.jpeg" alt="Fede by Iman — bakery store, assorted cookie box" /><h2 class="case-name">Fede by Iman</h2></div>
+    <p class="case-cat">Food &amp; Retail · Bakery — Karachi</p>
+    <div class="case-sec"><h2>The Context</h2>
+<p>Fede by Iman is a Karachi bakery built around Korean salt bread, cookies and brownies. What it didn&rsquo;t have was a website that presents the bakery like the brand it is — with a proper page for every bake.</p>
+<p>The range is the story here: salt bread in more than one form, stuffed cookies, brownies, madeleines. It needed room to be seen properly.</p>
+    </div>
+    <div class="case-year"><span>Project year</span><b>2026</b></div>
+    <div class="case-sec"><h2>The Solution</h2>
+<p>We built a store-style website for the bakery: the full range, each bake with its own product page and real photography of the food up front.</p>
+<p>Everything is set up ready to take orders — the site does the presenting, so a post or a message only has to send people to it.</p>
+    <div class="case-svcs"><span>E-commerce Website</span><span>UI/UX Design</span><span>Product Pages</span></div>
+    </div>
+    <div class="case-sec"><h2>The Pictures</h2>
+    <div class="gal">
+<figure class="sq"><img decoding="async" src="assets/case-4-fede-realistic.jpeg" alt="Fede by Iman — realistic photo of the bakery" loading="lazy" /></figure>
+<figure class="tall"><img decoding="async" src="assets/cs-fede-1.jpg" alt="Fede by Iman — vanilla madeleines" loading="lazy" /></figure>
+<figure class="tall"><img decoding="async" src="assets/cs-fede-2.jpg" alt="Fede by Iman — chocolate salt bread" loading="lazy" /></figure>
+<figure class="tall"><img decoding="async" src="assets/cs-fede-3.jpg" alt="Fede by Iman — dark chocolate brownies" loading="lazy" /></figure>
+<figure class="sq"><img decoding="async" src="assets/cs-fede-4.jpg" alt="Fede by Iman — bonfire cookie" loading="lazy" /></figure>
+    </div>
+    </div>
+    <div class="more-works">
+      <h2>More works</h2>
+      <div class="mw-grid">
+        <a class="mw-card" href="#/work/food-cravings"><span class="ph"><img decoding="async" src="assets/work-1-food-cravings.jpeg" alt="Food Cravings — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>Food Cravings</b><i>Food &amp; Beverage · Online ordering</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+        <a class="mw-card" href="#/work/shurmble"><span class="ph"><img decoding="async" src="assets/work-3-shurmble.jpeg" alt="Shurmble — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>Shurmble</b><i>Retail · Cookie store</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+        <a class="mw-card" href="#/work/cookie-jar"><span class="ph"><img decoding="async" src="assets/work-5-cookie-jar.jpeg" alt="The Cookie Jar by Noori — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>The Cookie Jar by Noori</b><i>Food &amp; Retail · Bakery</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+      </div>
+    </div>
+    <div class="case-live">
+      <a class="btn-pill" href="https://fedebyiman.netlify.app" target="_blank" rel="noopener">Visit live website ↗</a>
+    </div>
+  </div>
+</article>
+
+<article class="case" id="case-cookie-jar" aria-label="The Cookie Jar by Noori — case study">
+<div class="case-bar"><div class="wrap case-bar-in"><a class="case-back-pill" href="#work">‹ Back to our work</a><a class="btn-talk" href="#contact">Let&rsquo;s Talk <span class="arr-c">↗</span></a></div></div>
+  <div class="wrap">
+    <div class="case-cover"><img loading="lazy" decoding="async" src="assets/work-5-cookie-jar.jpeg" alt="The Cookie Jar by Noori — bakery website, cookie box" /><h2 class="case-name">The Cookie Jar by Noori</h2></div>
+    <p class="case-cat">Food &amp; Retail · Bakery — Karachi</p>
+    <div class="case-sec"><h2>The Context</h2>
+<p>The Cookie Jar by Noori is a home bakery in Karachi. Its cookies were being sold the way home bakeries usually sell — through posts on social media, one flavour at a time, with customers chasing posts to see what was available.</p>
+<p>The cookies were never the problem. Being found, in full, in one place — that was the problem.</p>
+    </div>
+    <div class="case-year"><span>Project year</span><b>2026</b></div>
+    <div class="case-sec"><h2>The Solution</h2>
+<p>We put the whole range on one website: every cookie shown properly, with its photo, in one place.</p>
+<p>Customers browse the full range and order from the site — and the posts can go back to being posts.</p>
+    <div class="case-svcs"><span>Website Development</span><span>Online Ordering</span><span>UI/UX Design</span></div>
+    </div>
+    <div class="case-sec"><h2>The Pictures</h2>
+    <div class="gal">
+<figure class="sq"><img decoding="async" src="assets/case-5-cookie-jar-realistic.jpeg" alt="The Cookie Jar by Noori — realistic photo of the bakery" loading="lazy" /></figure>
+<figure class="tall"><img decoding="async" src="assets/cs-cookie-1.jpg" alt="The Cookie Jar by Noori — five cookies, flat lay" loading="lazy" /></figure>
+<figure class="tall"><img decoding="async" src="assets/cs-cookie-2.jpg" alt="The Cookie Jar by Noori — red velvet cookie, close up" loading="lazy" /></figure>
+<figure class="sq"><img decoding="async" src="assets/cs-cookie-3.jpg" alt="The Cookie Jar by Noori — melted chocolate cookie" loading="lazy" /></figure>
+<figure class="sq"><img decoding="async" src="assets/cs-cookie-4.jpg" alt="The Cookie Jar by Noori — cookie tin" loading="lazy" /></figure>
+    </div>
+    </div>
+    <div class="more-works">
+      <h2>More works</h2>
+      <div class="mw-grid">
+        <a class="mw-card" href="#/work/food-cravings"><span class="ph"><img decoding="async" src="assets/work-1-food-cravings.jpeg" alt="Food Cravings — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>Food Cravings</b><i>Food &amp; Beverage · Online ordering</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+        <a class="mw-card" href="#/work/aurelle"><span class="ph"><img decoding="async" src="assets/work-2-aurelle.jpeg" alt="AURELLE — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>AURELLE</b><i>Fashion · E-commerce</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+        <a class="mw-card" href="#/work/fede"><span class="ph"><img decoding="async" src="assets/work-4-fede.jpeg" alt="Fede by Iman — illustrated cover" loading="lazy" /></span><span class="mw-meta"><span class="mw-t"><b>Fede by Iman</b><i>Food &amp; Retail · Bakery</i></span><span class="mw-arr" aria-hidden="true">↗</span></span></a>
+      </div>
+    </div>
+    <div class="case-live">
+      <a class="btn-pill" href="https://cookiejarbynori.netlify.app" target="_blank" rel="noopener">Visit live website ↗</a>
+    </div>
+  </div>
+</article>
+
+<!-- ALL PROJECTS — opened from "See all projects" under Selected Works -->
+<article class="case" id="page-all-projects" aria-label="All projects">
+  <div class="case-bar"><div class="wrap case-bar-in"><a class="case-back-pill" href="#work">‹ Back to our work</a><a class="btn-talk" href="#contact">Let&rsquo;s Talk <span class="arr-c">↗</span></a></div></div>
+  <div class="wrap">
+    <h2 class="allp-name">All projects</h2>
+    <p class="case-cat">Every featured project — five shown, fifty-plus built</p>
+    <div class="wgrid">
+        <article class="wcard rv"><a class="ph" href="#/work/food-cravings" aria-label="Food Cravings — read the case study"><img decoding="async" src="assets/work-1-food-cravings.jpeg" alt="Food Cravings — illustrated cover: pizza, burger, phone ordering and a delivery scooter" loading="lazy" /></a><div class="wrow"><span class="wlogo" aria-hidden="true">F</span><span class="wt"><b>Food Cravings</b><i>Food &amp; Beverage</i></span><a class="wgo" href="#/work/food-cravings" aria-label="Food Cravings — case study">↗</a></div></article>
+        <article class="wcard rv"><a class="ph" href="#/work/aurelle" aria-label="AURELLE — read the case study"><img decoding="async" src="assets/work-2-aurelle.jpeg" alt="AURELLE — illustrated cover: elegant dresses on a rack" loading="lazy" /></a><div class="wrow"><span class="wlogo" aria-hidden="true">A</span><span class="wt"><b>AURELLE</b><i>Fashion</i></span><a class="wgo" href="#/work/aurelle" aria-label="AURELLE — case study">↗</a></div></article>
+        <article class="wcard rv"><a class="ph" href="#/work/shurmble" aria-label="Shurmble — read the case study"><img decoding="async" src="assets/work-3-shurmble.jpeg" alt="Shurmble — illustrated cover: a stack of chunky cookies and a cookie box" loading="lazy" /></a><div class="wrow"><span class="wlogo" aria-hidden="true">S</span><span class="wt"><b>Shurmble</b><i>Retail</i></span><a class="wgo" href="#/work/shurmble" aria-label="Shurmble — case study">↗</a></div></article>
+        <article class="wcard rv"><a class="ph" href="#/work/fede" aria-label="Fede by Iman — read the case study"><img decoding="async" src="assets/work-4-fede.jpeg" alt="Fede by Iman — illustrated cover: salt bread and croissants" loading="lazy" /></a><div class="wrow"><span class="wlogo" aria-hidden="true">F</span><span class="wt"><b>Fede by Iman</b><i>Bakery</i></span><a class="wgo" href="#/work/fede" aria-label="Fede by Iman — case study">↗</a></div></article>
+        <article class="wcard rv"><a class="ph" href="#/work/cookie-jar" aria-label="The Cookie Jar by Noori — read the case study"><img decoding="async" src="assets/work-5-cookie-jar.jpeg" alt="The Cookie Jar by Noori — illustrated cover: a glass jar full of cookies" loading="lazy" /></a><div class="wrow"><span class="wlogo" aria-hidden="true">C</span><span class="wt"><b>The Cookie Jar by Noori</b><i>Bakery</i></span><a class="wgo" href="#/work/cookie-jar" aria-label="The Cookie Jar by Noori — case study">↗</a></div></article>
+    </div>
+  </div>
+</article>
+
+<!-- FOOTER — Two26 style: orange block, wavy pattern, giant cream wordmark cut off -->
+<footer>
+  <div class="wrap">
+    <h2>Okay, that&rsquo;s enough <span class="acc">website.</span></h2>
+    <div class="foot-cta">
+      <a class="btn-talk" href="#contact" style="font-size:1.05rem">Let&rsquo;s Talk <span class="arr-c">↗</span></a>
+      <div><span class="foot-mail-label">Email us</span><a class="foot-mail" href="mailto:Dropstartdigital@gmail.com">Dropstartdigital@gmail.com</a></div>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h3>Main Menu</h3>
+        <a href="#work">Work</a>
+        <a href="#about">About us</a>
+        <a href="#services">Services</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h3>Follow</h3>
+        <a href="https://www.instagram.com/dropstartdigitalofficial/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://mudasirpanhwer.netlify.app/" target="_blank" rel="noopener">Full portfolio ↗</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <p class="foot-hand">Handmade by humans. Well, digitally.<br /><span class="foot-hand-sub">for businesses worldwide</span></p>
+      <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">Reduce motion: off</button>
+    </div>
+    <p class="foot-dev">Developed by <a href="https://www.linkedin.com/in/mudasir-hussain-256a9125a" target="_blank" rel="noopener">Mudasir Hussain</a></p>
+    <div class="foot-giant" aria-hidden="true">Drop Start</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var l=document.getElementById('loader');
+  setTimeout(function(){ if(l) l.remove(); },2800);
+})();
+(function(){
+  ['curveTrack','stripTrack'].forEach(function(id){ var t=document.getElementById(id); if(t) t.innerHTML+=t.innerHTML; });
+})();
+(function(){
+  var b=document.getElementById('menuBtn'), m=document.getElementById('mobileMenu');
+  b.addEventListener('click', function(){
+    var open=m.classList.toggle('open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  m.addEventListener('click', function(e){ if(e.target.tagName==='A'){ m.classList.remove('open'); b.setAttribute('aria-expanded','false'); } });
+})();
+/* header hides on scroll down, returns on scroll up: past a small dead
+   zone near the top, a downward move slides the bar away (CSS .h-hide)
+   and any upward move brings it back. While the mobile menu is open the
+   bar always stays — the menu lives inside it. Case pages hide the bar
+   entirely via body.case-open, so this simply has nothing to fight. */
+(function(){
+  var h=document.querySelector('header'); if(!h) return;
+  var menu=document.getElementById('mobileMenu');
+  var last=window.scrollY || 0, queued=false;
+  function onScroll(){
+    queued=false;
+    var y=window.scrollY || 0;
+    if(menu && menu.classList.contains('open')){ h.classList.remove('h-hide'); last=y; return; }
+    if(y <= 120){ h.classList.remove('h-hide'); }
+    else if(y > last + 5){ h.classList.add('h-hide'); }
+    else if(y < last - 5){ h.classList.remove('h-hide'); }
+    last=y;
+  }
+  window.addEventListener('scroll', function(){ if(!queued){ queued=true; requestAnimationFrame(onScroll); } }, {passive:true});
+  window.addEventListener('resize', onScroll);
+})();
+(function(){
+  var btn=document.getElementById('motionToggle');
+  btn.addEventListener('click', function(){
+    var on=document.documentElement.classList.toggle('reduced-motion');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent='Reduce motion: '+(on ? 'on' : 'off');
+    document.querySelectorAll('.rv').forEach(function(e){ e.classList.add('in'); });
+    document.querySelectorAll('#aboutBig .w').forEach(function(e){ e.classList.add('on'); });
+    document.querySelectorAll('.opill').forEach(function(e){ e.classList.add('show'); });
+    window.dispatchEvent(new Event('scroll'));
+  });
+})();
+(function(){
+  /* opt-in first: only now that this script is alive — observer and
+     timed rescue both set up below — may .rv elements hide at all */
+  document.documentElement.classList.add('rv-on');
+  var els=document.querySelectorAll('.rv');
+  function allIn(){ els.forEach(function(e){ e.classList.add('in'); }); }
+  setTimeout(allIn,1500);
+  if(!('IntersectionObserver' in window)){ allIn(); return; }
+  var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ var sib=en.target.parentNode ? Array.prototype.indexOf.call(en.target.parentNode.children, en.target) : 0; en.target.style.transitionDelay=Math.min(sib,4)*90+'ms'; en.target.classList.add('in'); io.unobserve(en.target); } }); }, {threshold:0.05, rootMargin:'0px 0px 140px 0px'});
+  els.forEach(function(e){ io.observe(e); });
+})();
+/* Two26 signature: the about statement fills ONE screen, all peach, then
+   PINS. The section is a tall scroll track around a sticky full-screen
+   pin: once the statement has fully arrived and the pin sticks, the page
+   itself does not move — scrolling runs the word fill instead (filled
+   words black, the word currently filling orange, the rest peach), one
+   word after another. Only when every word is black does the pin
+   release and the page scroll on to the picture strip. Scrolling back
+   up reverses the fill word by word. The three pills appear only at
+   the very END of the fill, one after another. */
+(function(){
+  var p=document.getElementById('aboutBig'); if(!p) return;
+  var stage=p.parentNode;
+  var track=document.getElementById('aboutTrack');
+  var pin=track ? track.firstElementChild : null;
+  var words=p.textContent.trim().split(/\s+/);
+  p.innerHTML=words.map(function(w){ return '<span class="w">'+w+'</span>'; }).join(' ');
+  var spans=p.querySelectorAll('.w');
+  var pills=stage.querySelectorAll('.opill');
+  var pillAt={o3:0.84, o1:0.91, o2:0.98};
+  /* fill feedback: a tiny vibration + a very soft tick each time a new
+     word turns black — throttled so a fast scroll never becomes a
+     continuous buzz, and fully off under reduced motion */
+  var lastFilled=-1, lastBuzz=0, audioCtx=null;
+  function feedbackReduced(){
+    return document.documentElement.classList.contains('reduced-motion') ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function ensureAudio(){
+    if(audioCtx){ if(audioCtx.state==='suspended'){ try{ audioCtx.resume(); }catch(e){} } return audioCtx; }
+    try{
+      var AC=window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      audioCtx=new AC();
+    }catch(e){ return null; }
+    return audioCtx;
+  }
+  ['pointerdown','touchstart','keydown','wheel'].forEach(function(ev){
+    window.addEventListener(ev, function(){ ensureAudio(); }, {passive:true});
+  });
+  function playTick(){
+    var ctx=ensureAudio();
+    if(!ctx || ctx.state!=='running') return;
+    try{
+      var t=ctx.currentTime;
+      var osc=ctx.createOscillator();
+      var gain=ctx.createGain();
+      osc.type='sine';
+      osc.frequency.setValueAtTime(1850, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.016, t+0.003);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t+0.03);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(t); osc.stop(t+0.032);
+    }catch(e){}
+  }
+  function fillFeedback(){
+    if(feedbackReduced()) return;
+    var now=(window.performance && performance.now) ? performance.now() : Date.now();
+    if(now - lastBuzz < 120) return;
+    lastBuzz=now;
+    if(navigator.vibrate){ try{ navigator.vibrate(8); }catch(e){} }
+    playTick();
+  }
+  /* PIN FALLBACK — the blank-screen insurance. The pin normally sticks
+     with CSS position:sticky, but sticky silently dies whenever any
+     ancestor becomes a scroll container (this page's overflow-x rules
+     have killed it before, and a phone browser that drops the clip
+     value revives the hidden fallback) — the statement then scrolls
+     away in flow and its 480vh track becomes screens of nothing, the
+     exact blank page in the user's Netlify screenshots. So every
+     update() checks the pin's real position: while the track straddles
+     the top of the screen a working pin sits at rect.top 0; if it has
+     scrolled up with the page instead, this script takes over — the
+     pin goes absolute inside the track and is translated by the same
+     scroll math the fill uses, frame by frame, for the rest of the
+     visit. On browsers where sticky works the check never triggers
+     and nothing changes. */
+  var pinFallback=false;
+  function pinCheck(){
+    if(!track || !pin) return;
+    if(feedbackReduced()){
+      /* reduced motion flattens the pin via CSS — hand the element back
+         if the fallback had taken it over, so no inline style fights it */
+      if(pinFallback){
+        pinFallback=false;
+        pin.style.position=''; pin.style.top=''; pin.style.left=''; pin.style.right=''; pin.style.transform='';
+        track.style.position='';
+      }
+      return;
+    }
+    var total=track.offsetHeight - pin.offsetHeight;
+    if(total <= 0) return;
+    var tr=track.getBoundingClientRect();
+    if(pinFallback){
+      var y=Math.max(0, Math.min(total, -tr.top));
+      pin.style.transform='translateY(' + y + 'px)';
+      return;
+    }
+    var pr=pin.getBoundingClientRect();
+    if(tr.top < -4 && tr.bottom > pin.offsetHeight + 4 && pr.top < -4){
+      pinFallback=true;
+      track.style.position='relative';
+      pin.style.position='absolute';
+      pin.style.top='0'; pin.style.left='0'; pin.style.right='0';
+      pin.style.transform='translateY(' + Math.max(0, Math.min(total, -tr.top)) + 'px)';
+    }
+  }
+  function update(){
+    if(document.documentElement.classList.contains('reduced-motion')){
+      spans.forEach(function(s){ s.classList.add('on'); s.classList.remove('mid'); });
+      pills.forEach(function(pl){ pl.classList.add('show'); });
+      lastFilled=spans.length;
+      return;
+    }
+    if(!track || !pin) return;
+    pinCheck();
+    /* progress 0 at the moment the pin sticks (the track's top reaches
+       the top of the screen — the statement fully arrived, all peach)
+       and 1 when the track's scroll is used up and the pin is about to
+       release. With reduced motion the CSS flattens the track, total
+       drops to ~0 and the guard below lands progress on 1: all black. */
+    var total=track.offsetHeight - pin.offsetHeight;
+    var tr=track.getBoundingClientRect();
+    var prog= total > 0 ? (-tr.top) / total : 1;
+    prog=Math.max(0, Math.min(1, prog));
+    /* a small lead-in and lead-out: the full peach statement rests on
+       screen for the first breath of the pin, and the last words land
+       just before the pin lets go */
+    var fp=(prog - 0.03) / 0.94;
+    fp=Math.max(0, Math.min(1, fp));
+    var front=fp * spans.length;
+    var cur=Math.floor(front);
+    spans.forEach(function(s,i){
+      s.classList.toggle('on', i < cur);
+      s.classList.toggle('mid', i === cur && fp > 0 && fp < 1);
+    });
+    /* feedback only when the fill moves FORWARD onto a new word, and
+       only while the fill is actually running (not on the first paint,
+       where lastFilled is still unset, and not when scrolling back) */
+    if(lastFilled === -1){ lastFilled=cur; }
+    else if(cur > lastFilled){ fillFeedback(); lastFilled=cur; }
+    else if(cur < lastFilled){ lastFilled=cur; }
+    pills.forEach(function(pl){
+      var key=pl.classList.contains('o3') ? 'o3' : (pl.classList.contains('o1') ? 'o1' : 'o2');
+      pl.classList.toggle('show', prog >= pillAt[key]);
+    });
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+  /* in-app browsers can deliver scroll events late — after the screen has
+     already moved — so while the track is anywhere near the screen the
+     fill is also re-checked every frame against its real position.
+     The fill is a pure function of scroll position, so it cannot lag
+     behind the screen the way a timed animation does. The sampler only
+     runs while the track is near the screen, though: the first version
+     looped requestAnimationFrame for the whole visit, and on a low-end
+     phone that constant work competed with scrolling itself. Scroll and
+     resize restart the sampler whenever the track comes back in range,
+     and update() also runs directly on every scroll event, so the fill
+     stays exact either way. */
+  var sampling=false;
+  function sample(){
+    if(!track){ sampling=false; return; }
+    var r=track.getBoundingClientRect(), vh=window.innerHeight;
+    if(r.bottom <= -vh || r.top >= vh * 2){ sampling=false; return; }
+    update();
+    requestAnimationFrame(sample);
+  }
+  function kickSample(){
+    if(sampling || !track) return;
+    var r=track.getBoundingClientRect(), vh=window.innerHeight;
+    if(r.bottom > -vh * 2 && r.top < vh * 3){ sampling=true; requestAnimationFrame(sample); }
+  }
+  window.addEventListener('scroll', kickSample, {passive:true});
+  window.addEventListener('resize', kickSample);
+  kickSample();
+})();
+/* Testimonials deck — Two26 behaviour: dragging the card left (or clicking
+   the orange panel) advances one card; five short lines on the right edge
+   mark progress; a black disc with a white up-arrow follows the mouse over
+   the panel — it never rotates, and it hides over the active card */
+(function(){
+  var panel=document.getElementById('tPanel'), stack=document.getElementById('tStack'), disc=document.getElementById('tArrow');
+  if(!panel || !stack) return;
+  var cards=Array.prototype.slice.call(stack.querySelectorAll('.tcard2'));
+  var prog=panel.querySelectorAll('.t-prog i');
+  function syncProg(){
+    var front=stack.querySelector('[data-pos="0"]'), idx=cards.indexOf(front);
+    prog.forEach(function(p,i){ p.classList.toggle('on', i===idx); });
+  }
+  function cycle(step){
+    cards.forEach(function(c){
+      var p=parseInt(c.getAttribute('data-pos'),10);
+      c.setAttribute('data-pos', (p + step + cards.length) % cards.length);
+    });
+    syncProg();
+  }
+  /* sliding the deck changes the review: a sideways drag past a short
+     threshold turns the card right away, mid-drag — on touch too, because
+     the stack keeps horizontal drags for itself (touch-action: pan-y) and
+     only lets vertical ones scroll the page. The progress lines follow
+     through syncProg inside cycle(). A plain tap still advances one card. */
+  var downX=null, dragged=false, suppressClick=false;
+  panel.addEventListener('pointerdown', function(e){ downX=e.clientX; dragged=false; });
+  panel.addEventListener('pointermove', function(e){
+    if(downX===null || dragged) return;
+    var dx=e.clientX-downX;
+    if(dx < -56){ cycle(-1); dragged=true; suppressClick=true; }
+    else if(dx > 56){ cycle(1); dragged=true; suppressClick=true; }
+  });
+  panel.addEventListener('pointerup', function(e){
+    if(downX===null) return;
+    var dx=e.clientX-downX; downX=null;
+    if(e.target.closest('a')) return;
+    if(dragged) return;
+    if(dx < -40) cycle(-1);
+    else if(dx > 40) cycle(1);
+    else cycle(-1);
+  });
+  panel.addEventListener('pointercancel', function(){ downX=null; });
+  panel.addEventListener('click', function(e){
+    if(suppressClick){ suppressClick=false; e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  syncProg();
+  if(!disc || !window.matchMedia || !window.matchMedia('(pointer:fine)').matches) return;
+  var tx=0, ty=0, x=0, y=0, active=false, raf=null;
+  function frame(){
+    x += (tx - x) * 0.2; y += (ty - y) * 0.2;
+    disc.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
+    if(active || Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5){ raf = requestAnimationFrame(frame); }
+    else { raf = null; }
+  }
+  function kick(){ if(!raf) raf = requestAnimationFrame(frame); }
+  panel.addEventListener('pointermove', function(e){
+    if(e.pointerType && e.pointerType !== 'mouse') return;
+    tx = e.clientX; ty = e.clientY;
+    var overCard = e.target.closest && e.target.closest('.tcard2[data-pos="0"]');
+    if(overCard){ active = false; disc.classList.remove('on'); }
+    else { if(!active){ x = tx; y = ty; } active = true; disc.classList.add('on'); }
+    kick();
+  });
+  panel.addEventListener('pointerleave', function(){ active = false; disc.classList.remove('on'); kick(); });
+})();
+document.getElementById('briefForm').addEventListener('submit', function(ev){
+  ev.preventDefault(); var f=ev.target;
+  var need=f.need.value;
+  var size=f.size.value;
+  var body='Name: '+f.name.value+'\nEmail: '+f.email.value+'\nBusiness: '+(f.business.value||'—')+'\nI need: '+(need||'—')+'\nProject size: '+(size||'—')+'\n\nAbout my business:\n'+f.details.value;
+  var url='mailto:Dropstartdigital@gmail.com?subject='+encodeURIComponent('New project — '+(f.business.value||f.name.value))+'&body='+encodeURIComponent(body);
+  window.location.href=url;
+});
+</script>
+
+<script>
+/* Case pages: hash routes (#/work/<slug>) swap the home page for one case study.
+   The work grid no longer links out — a live-site link lives only at the end of
+   a case page, where one exists. */
+(function(){
+  var main=document.querySelector('main'), cases={};
+  document.querySelectorAll('.case').forEach(function(c){ cases[c.id.replace('case-','')]=c; });
+  function showHome(anchor){
+    document.body.classList.remove('case-open');
+    main.style.display='';
+    Object.keys(cases).forEach(function(k){ cases[k].classList.remove('open'); });
+    if(anchor && anchor!=='top'){ var el=document.getElementById(anchor); if(el){ setTimeout(function(){ el.scrollIntoView(); },40); return; } }
+    window.scrollTo(0,0);
+  }
+  function route(){
+    var h=location.hash||'';
+    if(h==='#/all-projects'){
+      document.body.classList.add('case-open');
+      main.style.display='none';
+      Object.keys(cases).forEach(function(k){ cases[k].classList.toggle('open', k==='page-all-projects'); });
+      window.scrollTo(0,0);
+      return;
+    }
+    var m=h.match(/^#\/work\/([a-z-]+)$/);
+    if(m && cases[m[1]]){
+      document.body.classList.add('case-open');
+      main.style.display='none';
+      Object.keys(cases).forEach(function(k){ cases[k].classList.toggle('open', k===m[1]); });
+      window.scrollTo(0,0);
+      cases[m[1]].querySelectorAll('.rv').forEach(function(e){ e.classList.add('in'); });
+      return;
+    }
+    showHome(h.charAt(1)==='#' ? '' : h.slice(1));
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+<script>
+/* Services S-curve — like the reference video: ONE thick orange line
+   snakes down the whole section in big smooth S sweeps. It is built
+   from the real layout: the curve passes the end of every service
+   name, exactly where that service's own illustration sits, and the
+   names alternate left/right with the rows, so the line zig-zags with
+   them. Pale peach shows the stretch still to come; the orange copy
+   draws itself over it as you scroll — solid behind the drawing
+   point, peach ahead of it — with a small orange ball and the pencil
+   riding the point, and a ring on the line at each service that fills
+   as the line reaches it. A service appears the moment the line
+   reaches it, and once lit it stays lit. */
+(function(){
+  var wrap=document.getElementById('svcWrap'); if(!wrap) return;
+  var svg=wrap.querySelector('.svc-line');
+  var prog=document.getElementById('svcProg'), ball=document.getElementById('svcBall'), pen=document.getElementById('svcPen');
+  if(!svg || !prog) return;
+  /* opt-in: rows may only hide (until the line reaches them) because
+     this script is running and will light them — see .svc-on in CSS */
+  document.documentElement.classList.add('svc-on');
+  var base=svg.querySelector('.base');
+  var rows=wrap.querySelectorAll('.svc2');
+  var NS='http://www.w3.org/2000/svg';
+  var L=0, sw=22, penScale=1.45, dots=[], built=false;
+  var cur=0, lastT=null, lastBW=0, lastBH=0, lastApplied=-1, lastSY=-1;
+
+  function isReduced(){
+    return document.documentElement.classList.contains('reduced-motion') ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function f(n){ return Math.round(n*10)/10; }
+
+  /* the curve is drawn in real pixels — the viewBox is set to the
+     wrap's exact size, so the stroke keeps one honest thickness the
+     whole way down instead of being stretched thin and wobbly by a
+     fixed viewBox (the old line's wrongness came from that stretch:
+     a 1000x6000 box squeezed onto the section squashed every sweep
+     into a narrow central squiggle and flattened the rings into
+     ellipses). Anchors: the end of each service name, where its
+     illustration sits, smoothed into one flowing S with a
+     Catmull-Rom spline. */
+  function build(){
+    var W=wrap.clientWidth, H=wrap.clientHeight;
+    if(W<60 || H<60) return;
+    /* rebuilding is expensive (path geometry over the whole section),
+       so an unchanged layout is never rebuilt — the old code rebuilt
+       on parse, on load AND on fonts.ready, three full geometry passes
+       during opening that blocked the loader animation on slow phones.
+       Callers that know the layout's inputs changed (fonts.ready)
+       invalidate lastBW first. */
+    if(built && Math.abs(W-lastBW)<2 && Math.abs(H-lastBH)<2) return;
+    lastBW=W; lastBH=H;
+    var wr=wrap.getBoundingClientRect();
+    var anchors=[];
+    rows.forEach(function(row){
+      var name=row.querySelector('.svc-name'); if(!name) return;
+      var illo=row.querySelector('.sv');
+      var ir=illo ? illo.getBoundingClientRect() : name.getBoundingClientRect();
+      var nr=name.getBoundingClientRect();
+      var cx=ir.left - wr.left + ir.width/2;
+      cx=Math.max(W*0.14, Math.min(W*0.86, cx));
+      anchors.push({x:cx, y:nr.top - wr.top + nr.height/2});
+    });
+    if(anchors.length<2) return;
+    var pts=[{x:W*0.5, y:-70}].concat(anchors, [{x:W*0.5, y:H+70}]);
+    var d='M'+f(pts[0].x)+' '+f(pts[0].y);
+    for(var i=0;i<pts.length-1;i++){
+      var p0=pts[Math.max(0,i-1)], p1=pts[i], p2=pts[i+1], p3=pts[Math.min(pts.length-1,i+2)];
+      d+='C'+f(p1.x+(p2.x-p0.x)/6)+' '+f(p1.y+(p2.y-p0.y)/6)+' '+f(p2.x-(p3.x-p1.x)/6)+' '+f(p2.y-(p3.y-p1.y)/6)+' '+f(p2.x)+' '+f(p2.y);
+    }
+    sw=Math.max(18, Math.min(54, W*0.05));
+    penScale=1.45*sw/22;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    if(base){ base.setAttribute('d', d); base.style.strokeWidth=sw+'px'; }
+    prog.setAttribute('d', d);
+    prog.style.strokeWidth=sw+'px';
+    L=prog.getTotalLength();
+    prog.style.strokeDasharray=L;
+    prog.style.strokeDashoffset=L;
+    /* one ring per service, planted on the line at the height of that
+       service's name — it fills orange as the drawing point passes,
+       so the line visibly stops at every service in turn */
+    var old=svg.querySelectorAll('.dot');
+    for(var k=0;k<old.length;k++) old[k].remove();
+    dots=[];
+    anchors.forEach(function(a){
+      /* coarse scan, then a fine pass around the winner: the old code
+         sampled 900 points per anchor (10,800 getPointAtLength calls
+         per build) — the single heaviest thing the page did */
+      var best=0, bd=Infinity, steps=160;
+      for(var s=0;s<=steps;s++){
+        var l=L*s/steps, q=prog.getPointAtLength(l);
+        var dy=Math.abs(q.y-a.y);
+        if(dy<bd){ bd=dy; best=l; }
+      }
+      var win=L/steps;
+      for(var s2=-10;s2<=10;s2++){
+        var l2=Math.max(0, Math.min(L, best + win*s2/10)), q2=prog.getPointAtLength(l2);
+        var dy2=Math.abs(q2.y-a.y);
+        if(dy2<bd){ bd=dy2; best=l2; }
+      }
+      var pt=prog.getPointAtLength(best);
+      var c=document.createElementNS(NS,'circle');
+      c.setAttribute('class','dot');
+      c.setAttribute('r', Math.max(12, sw*0.55));
+      c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y);
+      svg.appendChild(c);
+      dots.push({el:c, at:best});
+    });
+    if(ball) ball.setAttribute('r', sw*0.52);
+    built=true;
+    lastApplied=-1;
+    apply(cur);
+  }
+
+  function apply(p){
+    if(!built) return;
+    /* an unchanged progress redraws nothing: getPointAtLength and the
+       row scan below only run while the drawing point actually moves */
+    if(Math.abs(p-lastApplied)<0.0004) return;
+    lastApplied=p;
+    var d=L*p;
+    prog.style.strokeDashoffset=L-d;
+    dots.forEach(function(dt){ dt.el.classList.toggle('on', d >= dt.at); });
+    /* a service appears when the line reaches its ring: name,
+       illustration and bubble light up together — and once lit a
+       service stays lit, so scrolling back up can never leave an
+       empty, unlit stretch behind the retreating line */
+    rows.forEach(function(row,i){ if(dots[i] && d >= dots[i].at) row.classList.add('lit'); });
+    if(d>4){
+      var pt=prog.getPointAtLength(d);
+      ball.setAttribute('cx', pt.x); ball.setAttribute('cy', pt.y);
+      ball.setAttribute('opacity', '1');
+      if(pen){ pen.setAttribute('transform', 'translate(' + pt.x + ' ' + pt.y + ') scale(' + penScale + ')'); pen.setAttribute('opacity', '1'); }
+    } else { ball.setAttribute('opacity', '0'); if(pen) pen.setAttribute('opacity', '0'); }
+  }
+
+  /* the scroll sets the pencil's TARGET: the point of the line level
+     with about 72% of the screen height, so the target travels the
+     whole (deliberately long) services section as it scrolls through */
+  function computeTarget(){
+    if(isReduced()) return 1;
+    var r=wrap.getBoundingClientRect(), vh=window.innerHeight;
+    if(!r.height) return 1;
+    var p=(vh*0.72 - r.top) / r.height;
+    return Math.max(0, Math.min(1, p));
+  }
+  /* belt and braces: a row that is actually on screen is never left
+     invisible — once its top has entered the lower part of the screen
+     it lights, even while the pencil is still creeping toward it, so
+     the slow line can never leave a blank screen behind it */
+  function lightVisible(){
+    var vh=window.innerHeight;
+    rows.forEach(function(row){
+      if(row.classList.contains('lit')) return;
+      var r=row.getBoundingClientRect();
+      if(r.top < vh*0.85 && r.bottom > 0) row.classList.add('lit');
+    });
+  }
+  /* THE PENCIL RIDES WITH THE SCROLL: the drawn point now tracks its
+     target directly, closing the whole gap within a frame or two, so
+     the pencil and the drawn line are always exactly where the reader
+     is. The old CAPPED CREEP (a fixed 9% of the line per second,
+     however fast the reader scrolled) is gone — on a phone it left
+     the pencil stranded near the top of the section while the screen
+     scrolled away below it, which is the bug the owner reported.
+     While the section is off screen the point rests at its target
+     unseen, so it is never wrong when the section arrives; under
+     reduced motion it simply sits complete. */
+  function tick(now){
+    if(!built) build();
+    var target=computeTarget();
+    if(isReduced() || !built){ cur=target; }
+    else{
+      var r=wrap.getBoundingClientRect(), vh=window.innerHeight;
+      var near=r.bottom > -vh && r.top < vh * 2;
+      if(!near){ cur=target; }
+      else{
+        if(lastT===null) lastT=now;
+        var dt=Math.min(0.05, (now-lastT)/1000);
+        var diff=target-cur;
+        /* one short glide step, never a lag: at frame rate this closes
+           the gap in ~0.15s, so a fast flick still shows the line
+           sweeping to the point — it just never gets left behind */
+        cur+=diff*Math.min(1, dt*14);
+        if(Math.abs(target-cur)<0.0012) cur=target;
+      }
+    }
+    lastT=now;
+    apply(cur);
+    /* row visibility only changes when the scroll position does */
+    if(window.scrollY!==lastSY){ lastSY=window.scrollY; lightVisible(); }
+  }
+  /* The drawing loop runs ONLY while the section is near the screen.
+     The first version looped requestAnimationFrame for the whole visit
+     — path geometry and layout reads on every frame, even while the
+     reader was on the hero — and on a low-end phone that saturated the
+     main thread: the loader animation stalled, scroll reveals queued
+     behind the work, and whole sections sat blank (the user's phone
+     screenshots). Now an IntersectionObserver starts the loop as the
+     section approaches and stops it when it leaves; re-entering snaps
+     the point to its target first, exactly as the old off-screen
+     behaviour did, so the line is never wrong when the section arrives. */
+  var svcNear=false, svcRunning=false, svcSnap=true;
+  function svcLoop(now){
+    if(!svcNear){ svcRunning=false; svcSnap=true; return; }
+    if(!built) build();
+    if(svcSnap){ cur=computeTarget(); svcSnap=false; lastT=null; }
+    tick(now || performance.now());
+    requestAnimationFrame(svcLoop);
+  }
+  function svcKick(){
+    if(svcNear && !svcRunning){ svcRunning=true; requestAnimationFrame(svcLoop); }
+  }
+  if('IntersectionObserver' in window){
+    var sio=new IntersectionObserver(function(en){ svcNear=en[0].isIntersecting; svcKick(); }, {rootMargin:'600px 0px 600px 0px'});
+    sio.observe(wrap);
+  } else svcNear=true;
+  window.addEventListener('scroll', svcKick, {passive:true});
+  var rto=null;
+  window.addEventListener('resize', function(){
+    svcKick();
+    clearTimeout(rto); rto=setTimeout(build, 180);
+  });
+  /* coming back from a case page restores the (previously hidden)
+     section — rebuild the curve against the restored layout */
+  window.addEventListener('hashchange', function(){ setTimeout(function(){ build(); svcKick(); }, 80); });
+  /* fonts settling changes the service names' heights, so the anchors
+     move: invalidate the size guard and rebuild against the real layout */
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ lastBW=-1; build(); svcKick(); });
+  window.addEventListener('load', function(){ build(); svcKick(); });
+  svcKick();
+})();
+</script>
+<script>
+/* Curved marquee: the text rides the arch on an SVG textPath and scrolls by
+   shifting startOffset one phrase-width at a time, so the loop is seamless */
+(function(){
+  var tp=document.getElementById('mqTp'); if(!tp) return;
+  var first=tp.querySelector('tspan'); if(!first) return;
+  var unit=0;
+  try{ unit=first.getComputedTextLength(); }catch(e){}
+  if(!unit) return;
+  var off=0, lastTs=null, mqVis=true;
+  function reduced(){ return document.documentElement.classList.contains('reduced-motion') ||
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  /* the band only animates while it is on (or near) the screen — off
+     screen the frame callback does nothing at all — and the offset is
+     time-based, so the speed is the same on a 120Hz phone as on a 60Hz
+     one and a stalled frame can never make the text jump */
+  var mqSvg=document.querySelector('.curve-svg');
+  if('IntersectionObserver' in window && mqSvg){
+    new IntersectionObserver(function(en){ mqVis=en[0].isIntersecting; }, {rootMargin:'240px'}).observe(mqSvg);
+  }
+  function step(ts){
+    if(mqVis && !reduced()){
+      if(lastTs===null) lastTs=ts||0;
+      var dt=Math.min(50, (ts||0)-lastTs); lastTs=ts||0;
+      off-=dt*0.066;
+      if(off<=-unit) off+=unit;
+      tp.setAttribute('startOffset', off);
+    } else lastTs=null;
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+</script>
+<script>
+/* See-all block: the "There's more" pill stays hidden while the headline
+   itself is being read — it pops in only once the reader has scrolled past
+   the line, down to the "See all projects" button below it */
+(function(){
+  var pill=document.getElementById('seePill'); if(!pill) return;
+  var reduced=document.documentElement.classList.contains('reduced-motion') ||
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(reduced || !('IntersectionObserver' in window)){ pill.classList.add('in'); return; }
+  var btn=document.querySelector('.see-btn');
+  var target=btn || pill;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ pill.classList.add('in'); io.disconnect(); } });
+  }, {threshold:0.15});
+  io.observe(target);
+})();
+</script>
+<script>
+/* FAQ accordion — one answer always open: opening a question closes the
+   previous one, and clicking the open question leaves it open */
+(function(){
+  var list=document.getElementById('faqList'); if(!list) return;
+  list.addEventListener('click', function(e){
+    var btn=e.target.closest('.faq-q'); if(!btn) return;
+    var item=btn.parentNode;
+    if(item.classList.contains('open')) return;
+    list.querySelectorAll('.faq-item.open').forEach(function(it){
+      it.classList.remove('open');
+      it.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    item.classList.add('open');
+    btn.setAttribute('aria-expanded','true');
+  });
+})();
+</script>
+</body>
+</html>
